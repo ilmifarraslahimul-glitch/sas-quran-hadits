@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAS Gazal Al-Qur'an Hadis XII — Latihan & Pembahasan</title>
+  <style>
+    :root {
+      --primary: #0d5c3e;
+      --primary-dark: #08402b;
+      --primary-light: #e7f4ee;
+      --accent: #d4a017;
+      --accent-light: #fef8e6;
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #dce5e0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --info: #0369a1;
+      --info-bg: #e0f2fe;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(13, 92, 62, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 18px 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      opacity: 0.88;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-btn {
+      background: #fff;
+      color: var(--primary-dark);
+      border: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .mode-btn:hover {
+      background: #fde68a;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1240px;
+      margin: 24px auto;
+      padding: 0 18px 48px;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #16a34a);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Question Meta */
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+    }
+
+    .tag-num {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .tag-type {
+      background: var(--accent-light);
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .tag-cog {
+      background: var(--info-bg);
+      color: var(--info);
+    }
+
+    .tag-topic {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .q-text {
+      font-size: 1.03rem;
+      color: var(--text);
+      margin-bottom: 18px;
+      white-space: pre-line;
+      font-weight: 600;
+    }
+
+    .q-narasi {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 16px;
+      font-size: 0.96rem;
+      color: #334155;
+    }
+
+    .arab {
+      direction: rtl;
+      text-align: right;
+      font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
+      font-size: 1.38rem;
+      line-height: 2.1;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 8px 0 10px;
+    }
+
+    .visual-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      margin: 10px 0;
+      text-align: center;
+    }
+
+    .visual-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Options PG */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      background: #fff;
+    }
+
+    .option-item:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 2px rgba(13, 92, 62, 0.15);
+    }
+
+    .option-item.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .option-item.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .option-item.selected .option-letter {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .option-item.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-item.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* PGK Benar/Salah Table */
+    .bs-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .bs-table th {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      text-align: left;
+    }
+
+    .bs-table th.center,
+    .bs-table td.center {
+      text-align: center;
+      width: 82px;
+    }
+
+    .bs-table td {
+      padding: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.94rem;
+      vertical-align: middle;
+    }
+
+    .bs-table tr.row-correct {
+      background: var(--success-bg);
+    }
+
+    .bs-table tr.row-wrong {
+      background: var(--danger-bg);
+    }
+
+    .bs-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .bs-btn.active-b {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .bs-btn.active-s {
+      background: #b45309;
+      color: #fff;
+      border-color: #b45309;
+    }
+
+    /* PGK Checklist */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.18s;
+      background: #fff;
+    }
+
+    .check-item:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .check-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .check-item.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .check-item.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid #94a3b8;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .check-item.selected .check-box {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Pembahasan Box */
+    .bahas-box {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 12px;
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .bahas-box.show {
+      display: block;
+    }
+
+    .bahas-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.96rem;
+    }
+
+    .bahas-key {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .bahas-text {
+      font-size: 0.93rem;
+      color: #1e293b;
+      white-space: pre-line;
+    }
+
+    /* Action Footer */
+    .q-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.18s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #f1f5f9;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-bahas {
+      background: var(--accent-light);
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+
+    .btn-bahas:hover:not(:disabled) {
+      background: #fef08a;
+    }
+
+    .btn-finish {
+      background: #0f766e;
+      color: #fff;
+      border-color: #0f766e;
+    }
+
+    /* Sidebar Navigator */
+    .sidebar-card h3 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: var(--primary-dark);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .nav-btn {
+      height: 38px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.15s;
+      color: var(--text);
+    }
+
+    .nav-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .nav-btn.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(13, 92, 62, 0.25);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .nav-btn.answered {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .nav-btn.eval-correct {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .nav-btn.eval-wrong {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .summary-banner {
+      display: none;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #065f46, #0d9488);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-banner.show {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .score-big {
+      font-size: 2.3rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #fde68a;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">QH</div>
+        <div>
+          <h1>PAS Gasal Al-Qur'an Hadis — Kelas XII MA</h1>
+          <p>Sesuai Kisi-Kisi PAS 2026/2027 • 40 Soal (PG, PG Kompleks &amp; Benar/Salah)</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="pill" id="answeredCount">Terjawab: 0 / 40</span>
+        <button class="mode-btn" id="toggleAutoBahas" onclick="toggleModeBahas()">
+          Mode Bahas Langsung: OFF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div>
+      <!-- Hasil Akhir Banner -->
+      <section class="summary-banner" id="summaryBanner">
+        <div>
+          <div style="font-size:0.85rem; opacity:0.9; font-weight:600;">HASIL EVALUASI LATIHAN PAS GASAL</div>
+          <div class="score-big" id="finalScoreText">0 / 100</div>
+          <div style="font-size:0.9rem; margin-top:4px;" id="finalDetailText">Benar: 0 dari 40 soal</div>
+        </div>
+        <div class="btn-group">
+          <button class="btn" onclick="resetQuiz()">Ulangi Latihan</button>
+          <button class="btn btn-bahas" onclick="showAllBahasMode()">Buka Semua Pembahasan</button>
+        </div>
+      </section>
+
+      <!-- Card Soal Utama -->
+      <section class="card" id="questionCard">
+        <div class="progress-wrap">
+          <div class="progress-header">
+            <span id="progressLabel">Soal 1 dari 40</span>
+            <span id="progressPercent">2.5%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="q-meta" id="qMeta"></div>
+        <div class="q-narasi" id="qNarasi"></div>
+        <div class="q-text" id="qText"></div>
+
+        <div id="qInputArea"></div>
+
+        <!-- Fitur Bahas -->
+        <div class="bahas-box" id="bahasBox">
+          <div class="bahas-title">📖 Pembahasan Soal</div>
+          <div class="bahas-key" id="bahasKey"></div>
+          <div class="bahas-text" id="bahasText"></div>
+        </div>
+
+        <div class="q-footer">
+          <div class="btn-group">
+            <button class="btn" id="prevBtn" onclick="goTo(currentIndex - 1)">← Sebelumnya</button>
+            <button class="btn btn-primary" id="nextBtn" onclick="goTo(currentIndex + 1)">Selanjutnya →</button>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-bahas" id="bahasBtn" onclick="toggleBahas()">💡 Bahas Soal Ini</button>
+            <button class="btn btn-finish" onclick="finishQuiz()">✅ Selesai &amp; Nilai</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Sidebar Navigasi -->
+    <aside class="card sidebar-card">
+      <h3>Navigasi Soal (1–40)</h3>
+      <div class="legend">
+        <span><i class="dot" style="background:#fff; border:1.5px solid #cbd5e1;"></i> Belum</span>
+        <span><i class="dot" style="background:var(--primary);"></i> Dijawab</span>
+        <span><i class="dot" style="background:var(--success);"></i> Benar</span>
+        <span><i class="dot" style="background:var(--danger);"></i> Salah</span>
+      </div>
+      <div class="nav-grid" id="navGrid"></div>
+      <div style="font-size:0.8rem; color:var(--muted); line-height:1.5;">
+        <strong>Struktur Kisi-Kisi:</strong><br />
+        • No. 1–30: Pilihan Ganda (PG)<br />
+        • No. 31–35: PG Kompleks (Checklist)<br />
+        • No. 36–40: Benar / Salah
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const QUESTIONS = [
+      // ===================== SOAL 1 - 30 (PILIHAN GANDA) =====================
+      {
+        no: 1,
+        type: "PG",
+        cog: "L3 (C4)",
+        topic: "QS. Al-Furqan [25]: 67 (Definisi & Nilai Iqtisad)",
+        narasi: `Rafi adalah siswa kelas XII MA yang menerima uang saku bulanan dari orang tuanya. Ia membuat anggaran sebagai berikut: 40% untuk kebutuhan sekolah dan makan sehat, 25% ditabung untuk dana darurat dan kuliah, 15% untuk infak/sedekah membantu teman yang kesulitan, serta 20% untuk hiburan yang wajar. Ia menolak membeli gawai keluaran terbaru secara kredit karena gawainya masih berfungsi baik, namun ia juga tidak pernah menahan diri untuk membantu iuran sosial kelas.`,
+        question: "Berdasarkan QS. Al-Furqan [25]: 67, pola pengelolaan keuangan Rafi tersebut mencerminkan batas ideal (iqtisad/qawaman) antara pemborosan, kebajikan, dan kekikiran karena...",
+        options: [
+          "Ia menghabiskan seluruh uang sakunya untuk bersedekah tanpa menyisakan tabungan masa depan.",
+          "Ia membelanjakan harta secara seimbang (tidak berlebih-lebihan/israf dan tidak pula kikir/bakhil) serta tetap menunaikan kepedulian sosial.",
+          "Ia memprioritaskan hiburan di atas kebutuhan pokok agar terhindar dari stres belajar.",
+          "Ia menahan seluruh pengeluaran termasuk iuran sosial demi memperbesar saldo tabungan pribadinya.",
+          "Ia mengikuti standar gaya hidup teman-temannya dengan memanfaatkan fasilitas cicilan ringan."
+        ],
+        answer: 1,
+        bahas: "QS. Al-Furqan [25]: 67 menjelaskan ciri 'Ibadurrahman: 'Dan orang-orang yang apabila membelanjakan (harta), mereka tidak berlebihan, dan tidak (pula) kikir, dan adalah (pembelanjaan itu) di tengah-tengah antara yang demikian (qawama).' Sikap Rafi yang proporsional antara kebutuhan, tabungan, hiburan wajar, dan sedekah mencerminkan nilai iqtisad (keseimbangan) tersebut."
+      },
+      {
+        no: 2,
+        type: "PG",
+        cog: "L3 (C6)",
+        topic: "QS. Al-Furqan [25]: 67 (Solusi Masalah Ekonomi)",
+        narasi: `Fenomena jebakan utang pinjaman online (pinjol) ilegal marak menjerat kalangan remaja dan dewasa muda. Sebagian besar kasus bukan disebabkan oleh kebutuhan pokok yang mendesak, melainkan demi memenuhi gaya hidup konsumtif, membeli tiket konser, dan mengikuti tren barang bermerek agar diakui di media sosial.`,
+        question: "Langkah konkret pengamalan QS. Al-Furqan [25]: 67 yang paling tepat dirumuskan sebagai solusi pencegahan jebakan utang pinjol tersebut adalah...",
+        options: [
+          "Mengambil pinjaman online legal dengan tenor panjang agar cicilan terasa lebih ringan setiap bulan.",
+          "Membiasakan prinsip hidup qana'ah dan qawama dengan membedakan kebutuhan (needs) dan keinginan (wants), serta menyusun anggaran berbasis kemampuan riil.",
+          "Menutup seluruh akses perbankan digital dan menyimpan uang tunai tanpa perencanaan anggaran.",
+          "Menggunakan pinjol hanya untuk membeli barang bermerek yang memiliki nilai jual kembali tinggi.",
+          "Mengandalkan bantuan utang dari teman sebaya agar tidak terkena bunga pinjaman online."
+        ],
+        answer: 1,
+        bahas: "Solusi preventif berbasis QS. Al-Furqan: 67 adalah menegakkan prinsip qawama (proporsional/tengah-tengah) dalam membelanjakan harta: mengukur pengeluaran berdasarkan kemampuan riil, mendahulukan kebutuhan pokok di atas gengsi/keinginan, serta menjauhi utang konsumtif."
+      },
+      {
+        no: 3,
+        type: "PG",
+        cog: "L3 (C4)",
+        topic: "QS. Al-Isra' [17]: 26–27 (Teks Ayat & Terjemahan)",
+        narasi: `<div class="arab">وَآتِ ذَا الْقُرْبَىٰ حَقَّهُ وَالْمِسْكِينَ وَابْنَ السَّبِيلِ وَلَا تُبَذِّرْ تَبْذِيرًا ۝ إِنَّ الْمُبَذِّرِينَ كَانُوا إِخْوَانَ الشَّيَاطِينِ ۖ وَكَانَ الشَّيْطَانُ لِرَبِّهِ كَفُورًا</div>
+        Kasus: Banyak remaja terjebak perilaku <i>paylater</i> dan FOMO (<i>Fear of Missing Out</i>) sehingga rela membeli barang-barang yang tidak dibutuhkan hanya karena takut tertinggal tren, sementara kewajiban membantu kerabat atau orang miskin diabaikan.`,
+        question: "Berdasarkan QS. Al-Isra' [17]: 26–27, akar deviasi moral perilaku belanja konsumtif tersebut diklasifikasikan sebagai tabdzir karena...",
+        options: [
+          "Membelanjakan harta dalam jumlah besar meskipun untuk kepentingan dakwah dan pendidikan.",
+          "Menghambur-hamburkan harta pada hal yang tidak bermanfaat dan melampaui batas kebutuhan demi hawa nafsu, yang menyerupai sifat ingkar (kufur) nikmat.",
+          "Menggunakan sistem pembayaran digital yang tidak dikenal pada masa klasik.",
+          "Menyimpan sebagian penghasilan untuk keperluan mendesak keluarga di masa depan.",
+          "Membeli kebutuhan pokok dengan harga diskon pada saat promo akhir bulan."
+        ],
+        answer: 1,
+        bahas: "Dalam QS. Al-Isra': 26–27, tabdzir adalah membelanjakan harta secara sia-sia (bukan pada tempat yang benar/bermanfaat) karena mengikuti hawa nafsu. Pelakunya disebut 'ikhwānasy-syayāṭīn' (saudara setan) karena setan sangat ingkar (kafūr) terhadap nikmat Allah."
+      },
+      {
+        no: 4,
+        type: "PG",
+        cog: "L3 (C6)",
+        topic: "QS. Al-Isra' [17]: 26–27 (Strategi Keuangan Produktif-Sosial)",
+        narasi: `<div class="arab">وَآتِ ذَا الْقُرْبَىٰ حَقَّهُ وَالْمِسْكِينَ وَابْنَ السَّبِيلِ وَلَا تُبَذِّرْ تَبْذِيرًا</div>
+        Sebuah keluarga muda mengalami krisis finansial berulang setiap akhir bulan akibat kebiasaan makan di luar secara berlebihan, berlangganan banyak layanan hiburan yang jarang dipakai, dan belanja impulsif. Padahal penghasilan mereka sebenarnya mencukupi.`,
+        question: "Strategi konkret pengelolaan keuangan produktif-sosial yang dapat dirumuskan untuk mencegah sifat tabdzir pada keluarga tersebut sesuai QS. Al-Isra': 26–27 adalah...",
+        options: [
+          "Menghentikan seluruh pengeluaran hiburan dan memutus silaturahmi dengan kerabat agar hemat.",
+          "Menerapkan metode pos anggaran 3 jalur: alokasi wajib kebutuhan pokok, pos investasi/tabungan produktif, dan pos hak sosial (kerabat/miskin/ibnu sabil) sebelum belanja sekunder.",
+          "Mengajukan kartu kredit tambahan guna menutupi defisit anggaran setiap akhir bulan.",
+          "Menjual seluruh aset rumah tangga agar dapat mempertahankan gaya hidup yang sama.",
+          "Menghabiskan sisa gaji di awal bulan untuk sedekah tanpa menyisakan biaya makan keluarga."
+        ],
+        answer: 1,
+        bahas: "QS. Al-Isra': 26–27 memadukan perintah menunaikan hak sosial (kerabat, miskin, ibnu sabil) dengan larangan tabdzir. Strategi konkretnya adalah mengalokasikan pendapatan secara terencana untuk kebutuhan pokok, tabungan produktif, dan pos sosial sejak awal agar tidak habis oleh belanja impulsif."
+      },
+      {
+        no: 5,
+        type: "PG",
+        cog: "L3 (C4)",
+        topic: "QS. Al-Isra' [17]: 29–30 & Keseimbangan Finansial",
+        narasi: `Perhatikan bagan metafora perumpamaan dalam QS. Al-Isra' [17]: 29 berikut:
+        <div class="visual-box">
+          <svg viewBox="0 0 540 120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="15" width="155" height="90" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+            <text x="87" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">KUTUB KIKIR</text>
+            <text x="87" y="62" text-anchor="middle" font-size="11" fill="#334155">"Tangan terbelenggu</text>
+            <text x="87" y="78" text-anchor="middle" font-size="11" fill="#334155">ke leher" → Tercela</text>
+
+            <rect x="192" y="15" width="156" height="90" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+            <text x="270" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">TITIK IDEAL</text>
+            <text x="270" y="62" text-anchor="middle" font-size="11" fill="#1e293b">Hidup Bersahaja &amp;</text>
+            <text x="270" y="78" text-anchor="middle" font-size="11" fill="#1e293b">Proporsional</text>
+
+            <rect x="375" y="15" width="155" height="90" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <text x="452" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">KUTUB BOROS</text>
+            <text x="452" y="62" text-anchor="middle" font-size="11" fill="#334155">"Terlalu mengulurkan</text>
+            <text x="452" y="78" text-anchor="middle" font-size="11" fill="#334155">tangan" → Menyesal</text>
+          </svg>
+        </div>`,
+        question: "Keterkaitan antara metafora visual tersebut dengan konsep keseimbangan hidup bersahaja dalam QS. Al-Isra': 29 adalah...",
+        options: [
+          "Tangan yang terbelenggu melambangkan ketaatan dalam menyimpan harta, sedangkan mengulurkan tangan melambangkan kedermawanan tanpa batas.",
+          "Menahan tangan di leher menggambarkan kekikiran yang memutus solidaritas sosial, sedangkan membentangkan tangan selebar-lebarnya menggambarkan pemborosan yang berujung kebangkrutan dan penyesalan (mahsura).",
+          "Kedua metafora tersebut menganjurkan umat Islam agar tidak bekerja keras mencari harta.",
+          "Metafora tersebut hanya berlaku bagi para pemimpin negara dalam mengelola APBN.",
+          "Hidup bersahaja berarti tidak boleh memberi bantuan kepada siapa pun agar tidak menyesal."
+        ],
+        answer: 1,
+        bahas: "QS. Al-Isra': 29 melarang dua ekstrem: menjadikan tangan terbelenggu di leher (terlalu kikir) dan terlalu mengulurkannya (terlalu boros), karena keduanya berakhir menjadi tercela (malūmā) dan menyesal/kehabisan daya (maḥsūrā). Jalan tengahnya adalah hidup bersahaja dan seimbang."
+      },
+      {
+        no: 6,
+        type: "PG",
+        cog: "L3 (C5)",
+        topic: "QS. Al-Isra' [17]: 29–30 & Sunnatullah Rezeki",
+        narasi: `Perhatikan grafik alokasi pengeluaran bulanan masyarakat urban akibat tren gaya hidup berikut:
+        <div class="visual-box">
+          <svg viewBox="0 0 520 155" xmlns="http://www.w3.org/2000/svg">
+            <text x="260" y="18" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Alokasi Keuangan Bulanan (Gaya Hidup Konsumtif)</text>
+            <text x="20" y="48" font-size="11" fill="#334155">Gengsi &amp; Gaya Hidup</text>
+            <rect x="160" y="36" width="280" height="18" rx="4" fill="#dc2626"/>
+            <text x="448" y="49" font-size="11" font-weight="bold" fill="#dc2626">55%</text>
+
+            <text x="20" y="78" font-size="11" fill="#334155">Kebutuhan Pokok</text>
+            <rect x="160" y="66" width="150" height="18" rx="4" fill="#2563eb"/>
+            <text x="318" y="79" font-size="11" font-weight="bold" fill="#2563eb">30%</text>
+
+            <text x="20" y="108" font-size="11" fill="#334155">Tabungan / Darurat</text>
+            <rect x="160" y="96" width="50" height="18" rx="4" fill="#d97706"/>
+            <text x="218" y="109" font-size="11" font-weight="bold" fill="#d97706">10%</text>
+
+            <text x="20" y="138" font-size="11" fill="#334155">Zakat / Infak / Sosial</text>
+            <rect x="160" y="126" width="25" height="18" rx="4" fill="#16a34a"/>
+            <text x="193" y="139" font-size="11" font-weight="bold" fill="#16a34a">5%</text>
+          </svg>
+        </div>`,
+        question: "Evaluasi yang paling tepat terhadap fenomena ketimpangan alokasi keuangan pada grafik tersebut berdasarkan prinsip kurnia dan kelapangan rezeki pada QS. Al-Isra' [17]: 30 adalah...",
+        options: [
+          "Alokasi tersebut sudah wajar karena Allah SWT telah menjamin kelapangan rezeki bagi masyarakat urban.",
+          "Ketimpangan terjadi karena manusia keliru memahami kelapangan rezeki; Allah melapangkan dan menyempitkan rezeki sebagai ujian kebijaksanaan (khabiran bashira), bukan untuk dihamburkan pada gengsi seraya meminimalkan hak sosial.",
+          "Porsi zakat/infak 5% sudah terlalu besar dan seharusnya dialihkan ke dana darurat.",
+          "Penyempitan rezeki hanya menimpa orang yang malas bekerja, bukan orang yang boros.",
+          "Kebutuhan gaya hidup memang harus lebih besar dari kebutuhan pokok demi menjaga status sosial."
+        ],
+        answer: 1,
+        bahas: "QS. Al-Isra': 30 menegaskan bahwa Allah melapangkan dan membatasi rezeki bagi siapa yang dikehendaki-Nya karena Dia Maha Mengetahui dan Maha Melihat (Khabīran Baṣīrā) keadaan hamba-Nya. Menghamburkan 55% harta untuk gengsi dan hanya menyisakan 5% untuk kepedulian sosial menunjukkan kegagalan memahami hikmah pengelolaan rezeki."
+      },
+      {
+        no: 7,
+        type: "PG",
+        cog: "L3 (C4)",
+        topic: "QS. Al-Qasas [28]: 79–82 & Fenomena Materialisme (Kisah Karun)",
+        narasi: `Terjemahan QS. Al-Qasas [28]: 79–80: "Maka keluarlah ia (Karun) kepada kaumnya dalam kemegahannya. Berkatalah orang-orang yang menghendaki kehidupan dunia: 'Moga-moga kiranya kita mempunyai seperti apa yang telah diberikan kepada Karun; sesungguhnya ia benar-benar mempunyai keberuntungan yang besar.' Berkatalah orang-orang yang dianugerahi ilmu: 'Kecelakaan yang besarlah bagimu, pahala Allah adalah lebih baik bagi orang-orang yang beriman dan beramal saleh...'"\n\nDi era media sosial saat ini, budaya <i>flexing</i> (pamer kekayaan, mobil mewah, dan liburan eksklusif) sering membuat warganet merasa iri dan menganggap kebahagiaan mutlak diukur dari materi.`,
+        question: "Perbedaan orientasi nilai antara masyarakat awam yang silau duniawi dengan ulul-'ilmi (orang-orang berilmu) berdasarkan ayat tersebut adalah...",
+        options: [
+          "Masyarakat awam menilai keberuntungan dari kelimpahan materi lahiriah dan pamer kemewahan, sedangkan ulul-'ilmi memandang keberuntungan hakiki terletak pada iman, amal saleh, dan pahala Allah (thawabullah).",
+          "Masyarakat awam menginginkan ilmu pengetahuan, sedangkan ulul-'ilmi menginginkan kekayaan seperti Karun.",
+          "Ulul-'ilmi melarang umat Islam mencari harta kekayaan di dunia sama sekali.",
+          "Masyarakat awam lebih bersyukur daripada orang berilmu ketika melihat kesuksesan orang lain.",
+          "Kedua kelompok sama-sama mengagumi kemegahan Karun sebagai bukti kecerdasan ekonomi."
+        ],
+        answer: 0,
+        bahas: "QS. Al-Qasas: 79–80 kontras membandingkan dua cara pandang: pemuja dunia (materialis) menganggap Karun memiliki 'keberuntungan besar' (ḥaẓẓin 'aẓīm) karena kemewahan fisiknya, sedangkan ulul-'ilmi menegaskan bahwa pahala Allah bagi orang beriman dan beramal saleh jauh lebih baik."
+      },
+      {
+        no: 8,
+        type: "PG",
+        cog: "L3 (C5)",
+        topic: "QS. Al-Qasas [28]: 81–82 & Sunnatullah Rezeki",
+        narasi: `Seorang pengusaha sukses awalnya dikenal dermawan, namun setelah perusahaannya meraksasa ia menjadi sombong, mengklaim seluruh kekayaan adalah hasil kehebatan otaknya semata, dan menindas pekerjanya. Akibat skandal penipuan dan krisis moral tersebut, perusahaannya bangkrut dan seluruh asetnya disita dalam semalam. Rekan-rekannya yang dulu iri pun tersadar dan bersyukur tidak bernasib sama (sebagaimana refleksi kaumnya Karun pada QS. Al-Qasas: 81–82).`,
+        question: "Evaluasi terhadap kekeliruan pemahaman konsep kelapangan rezeki dalam kasus tersebut sesuai QS. Al-Qasas [28]: 81–82 adalah...",
+        options: [
+          "Kelapangan rezeki merupakan bukti mutlak bahwa Allah meridai seluruh perilaku pemilik harta.",
+          "Menganggap kekayaan sebagai hasil kecerdasan pribadi semata dan tanda kemuliaan abadi adalah kekeliruan fatal, sebab Allah berkuasa mencabut nikmat seketika (seperti dibenamkannya Karun) jika harta melahirkan kesombongan.",
+          "Kebangkrutan pengusaha tersebut membuktikan bahwa umat Islam tidak boleh menjadi pengusaha besar.",
+          "Kesombongan pemilik harta tidak berpengaruh terhadap keberkahan dan keberlangsungan usahanya.",
+          "Rekan-rekannya seharusnya tetap meniru cara bisnis pengusaha tersebut agar cepat kaya."
+        ],
+        answer: 1,
+        bahas: "QS. Al-Qasas: 81–82 menunjukkan akhir tragis Karun yang dibenamkan ke bumi beserta hartanya, sehingga orang-orang yang tadinya iri berkata: 'Aduhai, benarlah Allah melapangkan rezeki bagi siapa yang Dia kehendaki dan menyempitkannya.' Kekayaan adalah amanah ujian, bukan bukti rida mutlak."
+      },
+      {
+        no: 9,
+        type: "PG",
+        cog: "L3 (C6)",
+        topic: "QS. Al-Qasas [28]: 79–82 & Resiliensi Moral",
+        narasi: `Survei psikologi remaja menunjukkan meningkatnya kecemasan sosial (anxiety) dan rasa rendah diri akibat membandingkan kondisi ekonomi keluarga sendiri dengan gaya hidup mewah para pemengaruh (influencer) di media sosial (tren FOMO).`,
+        question: "Strategi ketahanan mental-moral (resiliensi) yang paling tepat dirumuskan berlandaskan prinsip Thawabullah (pahala Allah) dalam QS. Al-Qasas [28]: 80 untuk mengatasi fenomena tersebut adalah...",
+        options: [
+          "Memblokir seluruh media sosial dan berhenti bergaul dengan teman yang lebih mampu secara ekonomi.",
+          "Mengalihkan standar nilai diri dari validasi materi/duniawi menuju orientasi amal saleh, mengembangkan rasa syukur (qana'ah), serta meyakini bahwa balasan terbaik di sisi Allah hanya diraih dengan kesabaran dan integritas.",
+          "Berutang agar dapat menampilkan citra hidup mewah yang setara di media sosial.",
+          "Menyalahkan keadaan ekonomi orang tua atas ketertinggalan gaya hidup di lingkungan pergaulan.",
+          "Mengikuti konten pamer kekayaan agar termotivasi menghalalkan segala cara demi cepat kaya."
+        ],
+        answer: 1,
+        bahas: "Prinsip Thawabullah (pahala dari Allah lebih baik dan kekal) dalam QS. Al-Qasas: 80 membangun resiliensi mental: seseorang tidak mudah goyah oleh kilau materi sementara, tetap sabar, bersyukur, dan fokus beramal saleh."
+      },
+      {
+        no: 10,
+        type: "PG",
+        cog: "L3 (C4)",
+        topic: "QS. Al-Baqarah [2]: 177 (Hakikat Kebajikan & Harta)",
+        narasi: `<div class="arab">...وَآتَى الْمَالَ عَلَىٰ حُبِّهِ ذَوِي الْقُرْبَىٰ وَالْيَتَامَىٰ وَالْمَسَاكِينَ وَابْنَ السَّبِيلِ وَالسَّائِلِينَ وَفِي الرِّقَابِ...</div>
+        Kasus: Seorang dermawan gemar membagikan barang-barang bekas yang sudah tidak layak pakai sambil mempublikasikannya besar-besaran, sementara untuk barang-barang mewah pribadinya ia sangat kikir dan enggan menyisihkan harta terbaiknya bagi keluarga dekat yang kesusahan.`,
+        question: "Bentuk penyimpangan moral dari kasus tersebut berdasarkan makna frasa 'wa ātal-māla 'alā ḥubbihī' pada QS. Al-Baqarah [2]: 177 adalah...",
+        options: [
+          "Memberikan sedekah kepada orang yang membutuhkan tanpa membuat dokumentasi.",
+          "Mengabaikan hakikat kebajikan (al-birr), yaitu memberikan harta yang justru masih dicintai/bernilai bagi dirinya, bukan sisa-sisa yang tidak lagi disukai demi pencitraan.",
+          "Mendahulukan kerabat dekat sebelum membantu orang asing yang tidak dikenal.",
+          "Menunaikan zakat mal tepat pada waktunya setelah mencapai nisab dan haul.",
+          "Menjaga penampilan diri agar tetap bersih dan rapi di hadapan masyarakat."
+        ],
+        answer: 1,
+        bahas: "Frasa 'wa ātal-māla 'alā ḥubbihī' berarti memberikan harta yang dicintainya (harta terbaik/yang masih sangat disukai dan dibutuhkan). Memberikan barang tak layak pakai demi pencitraan menyimpang dari ruh al-birr (kebajikan sejati)."
+      },
+      {
+        no: 11,
+        type: "PG",
+        cog: "L3 (C5)",
+        topic: "QS. Al-Baqarah [2]: 177 (Urutan Prioritas Kepedulian Sosial)",
+        narasi: `<div class="arab">...وَآتَى الْمَالَ عَلَىٰ حُبِّهِ ذَوِي الْقُرْبَىٰ وَالْيَتَامَىٰ وَالْمَسَاكِينَ وَابْنَ السَّبِيلِ وَالسَّائِلِينَ وَفِي الرِّقَابِ...</div>
+        Pak Arman memiliki dana sedekah sebesar Rp5.000.000. Ia menyumbangkan seluruhnya untuk renovasi taman hiburan umum di kota lain, padahal adik kandungnya sedang kesulitan biaya berobat, dan ada anak yatim serta tetangga miskin di sekitar rumahnya yang kekurangan pangan.`,
+        question: "Evaluasi kesesuaian tindakan Pak Arman dengan skala prioritas penerima harta dalam QS. Al-Baqarah [2]: 177 adalah...",
+        options: [
+          "Sudah sesuai, karena fasilitas umum di kota lain bermanfaat bagi lebih banyak orang.",
+          "Tidak sesuai, karena QS. Al-Baqarah: 177 menetapkan urutan prioritas kepedulian sosial dimulai dari lingkar terdekat dan paling rentan: kerabat (dzawil qurba), anak yatim, orang miskin, ibnu sabil, peminta-minta, dan memerdekakan hamba sahaya.",
+          "Sudah sesuai, karena membantu kerabat dekat tidak dihitung sebagai sedekah.",
+          "Tidak sesuai, karena seluruh dana sedekah seharusnya hanya diberikan kepada peminta-minta di jalanan.",
+          "Sudah sesuai, selama Pak Arman melakukannya dengan niat ikhlas."
+        ],
+        answer: 1,
+        bahas: "QS. Al-Baqarah: 177 menyusun skala prioritas penyaluran harta sosial secara berurutan: dzawil qurba (kerabat), yatama (anak yatim), masakin (orang miskin), ibnus sabil (musafir kehabisan bekal), sa'ilin (peminta-minta), dan riqab."
+      },
+      {
+        no: 12,
+        type: "PG",
+        cog: "L3 (C6)",
+        topic: "QS. Al-Baqarah [2]: 177 (Integritas Iman dan Ketakwaan)",
+        narasi: `<div class="arab">...أُولَٰئِكَ الَّذِينَ صَدَقُوا ۖ وَأُولَٰئِكَ هُمُ الْمُتَّقُونَ</div>
+        Di sebuah madrasah, budaya hedonisme mulai tampak dari tren siswa yang berlomba-lomba membawa gawai mahal, sepatu bermerek, dan jajan berlebihan, sementara program infak Jumat siswa untuk teman yang kurang mampu sering sepi peminat.`,
+        question: "Langkah strategis yang paling tepat dirumuskan untuk mencegah budaya hedonisme di lingkungan sekolah berlandaskan indikator kebenaran iman (shadaqu & muttaqun) dalam QS. Al-Baqarah: 177 adalah...",
+        options: [
+          "Mewajibkan seluruh siswa membeli seragam dengan harga mahal agar terlihat seragam dan mewah.",
+          "Mengintegrasikan kesalehan ritual dengan kesalehan sosial melalui gerakan 'Siswa Peduli Sesama' (beasiswa yatim/duafa dari penyisihan uang jajan), pembiasaan kesederhanaan, dan keteladanan kesahajaan warga sekolah.",
+          "Melarang siswa membawa uang saku sama sekali ke lingkungan sekolah.",
+          "Memberikan peringkat prestise berdasarkan merek barang yang dipakai siswa.",
+          "Menghapus pelajaran agama dan menggantinya dengan pelatihan bisnis semata."
+        ],
+        answer: 1,
+        bahas: "QS. Al-Baqarah: 177 menegaskan bahwa kebenaran iman (ṣadaqū) dan ketakwaan (muttaqūn) diukur dari integrasi akidah, ibadah (salat/zakat), akhlak (menepati janji & sabar), serta kepedulian sosial nyata. Program penyisihan uang jajan untuk sesama dan budaya sederhana di sekolah adalah langkah strategis yang aplikatif."
+      },
+      {
+        no: 13,
+        type: "PG",
+        cog: "L3 (C4)",
+        topic: "QS. Al-Ma'un [107]: 1–3 (Teks Arab & Makna Pendustaan Agama)",
+        narasi: `<div class="arab">أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ ۝ فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ ۝ وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ</div>
+        Kasus: Seorang remaja aktif membagikan kutipan religius di media sosial dan rutin membeli barang koleksi mahal setiap bulan, namun ia bersikap acuh tak acuh bahkan merundung temannya yang berstatus anak yatim serta enggan ikut patungan membantu warga miskin yang kelaparan.`,
+        question: "Berdasarkan indikator pendustaan agama dalam QS. Al-Ma'un [107]: 1–3, bentuk penyimpangan moral remaja tersebut adalah...",
+        options: [
+          "Ia lalai dalam menentukan arah kiblat saat melaksanakan salat sunnah.",
+          "Ia melakukan pengingkaran sosial terhadap nilai agama (pendusta agama secara amal) karena menyia-nyiakan/menghardik anak yatim dan tidak memiliki kepedulian mendorong pemenuhan pangan orang miskin.",
+          "Ia terlalu sering menggunakan media sosial untuk belajar ilmu pengetahuan.",
+          "Ia membeli barang koleksi dengan uang hasil tabungannya sendiri.",
+          "Ia tidak hafal terjemahan surat-surat pendek dalam juz 'amma."
+        ],
+        answer: 1,
+        bahas: "QS. Al-Ma'un: 1–3 mendefinisikan pendusta agama (yukadzdzibu bid-dīn) bukan hanya orang yang ingkar secara lisan, melainkan orang yang menghardik/menyia-nyiakan anak yatim (yadu''ul-yatīm) dan tidak menganjurkan/peduli memberi makan orang miskin."
+      },
+      {
+        no: 14,
+        type: "PG",
+        cog: "L3 (C5)",
+        topic: "QS. Al-Ma'un [107]: 4–5 (Teks Arab & Kelalaian Ibadah)",
+        narasi: `<div class="arab">فَوَيْلٌ لِّلْمُصَلِّينَ ۝ الَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ</div>
+        Kasus: Seseorang sengaja menunda-nunda waktu salat Asar hingga hampir habis waktunya karena asyik berbelanja di pusat perbelanjaan dan berburu diskon daring, lalu mengerjakannya dengan tergesa-gesa tanpa kekhusyukan dan tanpa merasa bersalah.`,
+        question: "Evaluasi yang tepat terhadap kriteria kelalaian salat (sāhūn) pada kasus tersebut menurut QS. Al-Ma'un [107]: 4–5 adalah...",
+        options: [
+          "Termasuk kategori sāhūn yang tercela karena ia sengaja melalaikan waktu salat, meremehkan urusan dunia di atas panggilan Allah, dan kehilangan kesadaran ruhani dalam salat.",
+          "Tidak termasuk sāhūn karena ia tetap melaksanakan salat sebelum waktu Magrib tiba.",
+          "Lupa jumlah rakaat karena kelelahan bekerja sama hukumnya dengan sengaja menunda salat demi belanja.",
+          "Ancaman wail (celaka) hanya ditujukan bagi orang yang tidak pernah salat sama sekali.",
+          "Mengerjakan salat dengan tergesa-gesa dibolehkan agar bisa segera kembali berbelanja."
+        ],
+        answer: 0,
+        bahas: "Dalam tafsir QS. Al-Ma'un: 4–5, 'an ṣalātihim sāhūn' merujuk pada orang yang lalai dan meremehkan salat (sengaja mengulur waktu hingga hampir habis, tidak khusyuk, dan tidak memaknai salatnya). Berbeda dengan lupa yang tidak disengaja (fi ṣalātihim)."
+      },
+      {
+        no: 15,
+        type: "PG",
+        cog: "L3 (C4)",
+        topic: "QS. Al-Ma'un [107]: 6 (Teks Arab & Perilaku Riya' / Flexing)",
+        narasi: `<div class="arab">الَّذِينَ هُمْ يُرَاءُونَ</div>
+        Di era digital, fenomena pamer kekayaan (<i>flexing</i>), memamerkan amal sedekah demi konten viral, dan gaya hidup konsumtif demi pengakuan pengikut media sosial semakin marak.`,
+        question: "Hubungan antara sifat riya' (yurā'ūn) dalam QS. Al-Ma'un [107]: 6 dengan gaya hidup konsumtif modern adalah...",
+        options: [
+          "Riya' mendorong seseorang untuk menyembunyikan kekayaannya agar tidak dimintai bantuan.",
+          "Riya' menjadikan penilaian dan pujian manusia sebagai orientasi utama, sehingga memicu seseorang berperilaku konsumtif dan memamerkan harta/amal demi citra sosial meskipun di luar batas kemampuannya.",
+          "Gaya hidup konsumtif selalu lahir dari niat ikhlas untuk memajukan ekonomi nasional.",
+          "Sifat riya' hanya terjadi dalam ibadah salat dan tidak berkaitan dengan perilaku ekonomi.",
+          "Pamer kekayaan di media sosial merupakan cara efektif untuk menghilangkan sifat kikir."
+        ],
+        answer: 1,
+        bahas: "Riya' adalah beramal atau berperilaku untuk dilihat dan dipuji manusia. Di era modern, riya' bertransformasi menjadi budaya flexing dan konsumerisme: membeli sesuatu atau beramal bukan karena kebutuhan/ikhlas kepada Allah, melainkan demi validasi dan pujian publik."
+      },
+      {
+        no: 16,
+        type: "PG",
+        cog: "L3 (C6)",
+        topic: "QS. Al-Ma'un [107]: 7 (Teks Arab & Keengganan Berbagi Barang Berguna)",
+        narasi: `<div class="arab">وَيَمْنَعُونَ الْمَاعُونَ</div>
+        Studi kasus: Di sebuah asrama pelajar, tumbuh budaya individualis. Banyak siswa enggan meminjamkan barang sederhana yang berguna—seperti alat tulis, payung, atau pengisi daya—kepada teman yang membutuhkan, padahal barang tersebut sedang tidak mereka gunakan.`,
+        question: "Strategi konkret pembiasaan empati sosial dan kebersahajaan yang paling efektif dirumuskan sesuai QS. Al-Ma'un [107]: 7 adalah...",
+        options: [
+          "Mewajibkan setiap siswa menyewakan barang pribadinya dengan tarif tertentu agar lebih menghargai barang.",
+          "Membangun sistem 'Kotak Berbagi/Pinjam Bersama' di kelas atau asrama serta kampanye etika tolong-menolong pada hal-hal kecil (al-ma'un) sebagai pembiasaan kepedulian sosial.",
+          "Melarang siswa meminjam barang milik teman agar tercipta kemandirian mutlak.",
+          "Memberikan denda uang yang besar bagi siswa yang lupa membawa alat tulis sendiri.",
+          "Mengajarkan bahwa berbagi hanya wajib dilakukan untuk harta bernilai jutaan rupiah."
+        ],
+        answer: 1,
+        bahas: "Al-Ma'un mencakup barang-barang sederhana yang bermanfaat bagi sesama (seperti garam, air, alat tulis, perkakas). Menyediakan fasilitas berbagi/pinjam bersama dan membudayakan kemudahan meminjamkan barang berguna menumbuhkan empati dan mengikis individualisme."
+      },
+      {
+        no: 17,
+        type: "PG",
+        cog: "L3 (C4)",
+        topic: "HR. Ibnu Majah No. 419 (Hadis Larangan Berlebihan dalam Berwudu)",
+        narasi: `<div class="arab">مَرَّ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ بِسَعْدٍ وَهُوَ يَتَوَضَّأُ فَقَالَ: مَا هَذَا السَّرَفُ يَا سَعْدُ؟ قَالَ: أَفِي الْوُضُوءِ سَرَفٌ؟ قَالَ: نَعَمْ، وَإِنْ كُنْتَ عَلَى نَهَرٍ جَارٍ</div>
+        Kasus: Di tempat wudu masjid madrasah, beberapa siswa sering membuka keran air terlalu besar hingga air terbuang percuma, serta membiarkan keran tetap mengalir deras saat mereka berbincang sebelum selesai berwudu.`,
+        question: "Bentuk penyimpangan perilaku bersuci dalam kasus tersebut berdasarkan makna larangan israf pada hadis HR. Ibnu Majah No. 419 adalah...",
+        options: [
+          "Berwudu tidak sah apabila menggunakan air dari keran modern.",
+          "Melakukan pemborosan sumber daya air (israf) yang dilarang syariat sekalipun berada dalam aktivitas ibadah dan di tengah kelimpahan air.",
+          "Berbicara saat berwudu membatalkan seluruh pahala salat fardu.",
+          "Wudu seharusnya hanya dilakukan dengan cara tayamum untuk menghemat air masjid.",
+          "Air yang mengalir dari keran masjid dianggap tidak suci jika dibuka terlalu besar."
+        ],
+        answer: 1,
+        bahas: "Hadis Nabi kepada Sa'ad bin Abi Waqqash menegaskan bahwa israf (pemborosan) tetap dilarang bahkan dalam ibadah wudu dan meski berada di tepi sungai yang mengalir deras. Ibadah tidak boleh menjadi alasan untuk merusak atau memboroskan sumber daya alam."
+      },
+      {
+        no: 18,
+        type: "PG",
+        cog: "L3 (C6)",
+        topic: "HR. Ibnu Majah No. 419 (Prinsip Efisiensi Sumber Daya / Eko-Fikih)",
+        narasi: `<div class="arab">قَالَ: نَعَمْ، وَإِنْ كُنْتَ عَلَى نَهَرٍ جَارٍ</div>
+        Studi kasus: Wilayah sekitar madrasah mengalami krisis air bersih saat musim kemarau akibat kerusakan ekosistem daerah resapan dan pemborosan penggunaan air domestik.`,
+        question: "Langkah konkret-strategis berbasis prinsip eko-fikih HR. Ibnu Majah No. 419 yang dapat diterapkan dalam kehidupan sehari-hari di madrasah adalah...",
+        options: [
+          "Mengurangi frekuensi salat berjamaah di masjid agar penggunaan air wudu berkurang.",
+          "Memasang keran hemat air/otomatis di tempat wudu, menampung air bekas wudu yang bersih untuk menyiram tanaman, serta mengedukasi warga madrasah tentang sunnah hemat air.",
+          "Menutup seluruh fasilitas sanitasi madrasah selama musim kemarau.",
+          "Membeli air minum kemasan dalam jumlah besar untuk keperluan berwudu.",
+          "Membiarkan penggunaan air seperti biasa karena krisis air adalah tanggung jawab pemerintah."
+        ],
+        answer: 1,
+        bahas: "Penerapan eko-fikih dari hadis efisiensi air adalah rekayasa fasilitas hemat air (aerator/keran otomatis), daur ulang air wudu (greywater) untuk taman, dan edukasi spiritual bahwa hemat air adalah bagian dari sunnah Nabi."
+      },
+      {
+        no: 19,
+        type: "PG",
+        cog: "L3 (C4)",
+        topic: "QS. Al-Baqarah [2]: 155 (Bentuk-Bentuk Ujian Kehidupan)",
+        narasi: `<div class="arab">وَلَنَبْلُوَنَّكُم بِشَيْءٍ مِّنَ الْخَوْفِ وَالْجُوعِ وَنَقْصٍ مِّنَ الْأَمْوَالِ وَالْأَنفُسِ وَالثَّمَرَاتِ ۗ وَبَشِّرِ الصَّابِرِينَ</div>
+        Kasus: Setelah badai dan wabah penyakit melanda suatu daerah, banyak warga mengalami penurunan pendapatan drastis, gagal panen, ketakutan akan masa depan, serta kehilangan anggota keluarga.`,
+        question: "Analisis hakikat ujian kehidupan berdasarkan ragam bentuk cobaan pada QS. Al-Baqarah [2]: 155 adalah...",
+        options: [
+          "Musibah hanya menimpa kaum yang tidak beriman dan tidak pernah mengenai orang saleh.",
+          "Allah pasti menguji manusia dengan porsi terbatas (bisyai'in) berupa rasa takut (khauf), kelaparan (ju'), kekurangan harta, kehilangan jiwa, dan berkurangnya hasil usaha/panen untuk menguji kualitas iman dan kesabaran.",
+          "Ujian kehidupan bersifat mutlak menghancurkan manusia tanpa ada jalan keluar.",
+          "Krisis finansial dan kesehatan merupakan tanda bahwa doa manusia tidak lagi didengar Allah.",
+          "Manusia dilarang berusaha menghindari kelaparan dan kekurangan harta karena itu sudah takdir."
+        ],
+        answer: 1,
+        bahas: "QS. Al-Baqarah: 155 menegaskan kepastian ujian (walanabluwannakum) dengan 'sesuatu yang sedikit' (bisyai'in—bukan seluruhnya) yang mencakup aspek psikologis (khauf), pangan (ju'), ekonomi (naqṣin minal-amwāl), sosial/nyawa (wal-anfus), dan hasil karya/panen (waṡ-ṡamarāt)."
+      },
+      {
+        no: 20,
+        type: "PG",
+        cog: "L3 (C5)",
+        topic: "QS. Al-Baqarah [2]: 155 (Garis Depan Penerima Kabar Gembira)",
+        narasi: `<div class="arab">...وَبَشِّرِ الصَّابِرِينَ</div>
+        Fenomena: Banyak generasi muda mengalami tekanan mental berat (<i>mental breakdown</i>) saat menghadapi kegagalan. Sebagian merespons dengan menyakiti diri atau menyalahkan Tuhan, sementara sebagian lain tetap tenang, menerima realitas, mengelola emosi secara sehat, dan terus berikhtiar memperbaiki keadaan.`,
+        question: "Evaluasi kriteria kepribadian penyabar (aṣ-ṣābirīn) yang berhak menerima kabar gembira menurut QS. Al-Baqarah [2]: 155 adalah...",
+        options: [
+          "Orang yang pasrah total tanpa berusaha mengubah nasib dan membiarkan dirinya terpuruk.",
+          "Orang yang mampu menahan gejolak emosi negatif dari keputusasaan, menerima ketetapan Allah dengan lapang dada, serta tetap teguh berikhtiar dan taat dalam koridor syariat.",
+          "Orang yang tidak pernah merasakan kesedihan atau menangis sedikit pun saat tertimpa musibah.",
+          "Orang yang menyembunyikan masalahnya dengan cara melampiaskan amarah kepada orang lain.",
+          "Orang yang hanya bersabar ketika mendapatkan keuntungan materi."
+        ],
+        answer: 1,
+        bahas: "Sabar dalam Al-Qur'an bukanlah sikap pasif atau menyerah pada keadaan, melainkan keteguhan jiwa (tsabat) dalam menahan diri dari keluh kesah yang merusak, tetap taat kepada Allah, dan konsisten berikhtiar mencari solusi."
+      },
+      {
+        no: 21,
+        type: "PG",
+        cog: "L3 (C4)",
+        topic: "QS. Al-Baqarah [2]: 156 (Karakteristik & Kalimat Tarji')",
+        narasi: `<div class="arab">الَّذِينَ إِذَا أَصَابَتْهُم مُّصِيبَةٌ قَالُوا إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</div>
+        Studi kasus: Seorang ayah yang baru saja kehilangan rumah dan tempat usahanya akibat kebakaran tetap mengucapkan kalimat <i>tarji'</i> dengan penuh kesadaran dan ketenangan, sehingga keluarganya tidak larut dalam histeria.`,
+        question: "Dimensi psikologis-tauhid yang terkandung dalam pengucapan kalimat tarji' (innā lillāhi wa innā ilaihi rāji'ūn) berdasarkan QS. Al-Baqarah [2]: 156 adalah...",
+        options: [
+          "Sekadar ucapan rutinitas lisan sebagai simbol berduka di hadapan tetangga.",
+          "Pengakuan tauhid bahwa diri dan seluruh aset adalah milik Allah semata (titipan), serta kesadaran akan kepulangan kepada-Nya yang menumbuhkan ketenangan batin dan keikhlasan melepaskan keterikatan duniawi.",
+          "Bentuk pengingkaran terhadap kerugian materi yang baru saja dialami.",
+          "Keyakinan bahwa harta yang hilang pasti akan diganti dengan jumlah yang sama persis keesokan harinya.",
+          "Pernyataan bahwa manusia tidak memiliki tanggung jawab menjaga harta benda."
+        ],
+        answer: 1,
+        bahas: "Secara tauhid dan psikologis, 'Innā lillāhi' menanamkan kesadaran kepemilikan mutlak Allah (sehingga manusia tidak merasa memiliki secara absolut), dan 'wa innā ilaihi rāji'ūn' mengingatkan tujuan akhir kehidupan, sehingga hati menjadi tenang dan ikhlas."
+      },
+      {
+        no: 22,
+        type: "PG",
+        cog: "L3 (C6)",
+        topic: "QS. Al-Baqarah [2]: 157 (Balasan & Petunjuk Allah)",
+        narasi: `<div class="arab">أُولَٰئِكَ عَلَيْهِمْ صَلَوَاتٌ مِّن رَّبِّهِمْ وَرَحْمَةٌ ۖ وَأُولَٰئِكَ هُمُ الْمُهْتَدُونَ</div>
+        Kasus: Seorang mahasiswa tingkat akhir mengalami keputusasaan berat karena gagal lolos seleksi beasiswa dan ditolak melamar pekerjaan berkali-kali hingga berniat menghentikan seluruh ikhtiarnya.`,
+        question: "Strategi resiliensi mental-spiritual yang paling tepat dirumuskan berdasarkan janji Allah pada QS. Al-Baqarah [2]: 157 untuk membangkitkan semangat mahasiswa tersebut adalah...",
+        options: [
+          "Menyarankannya berhenti berdoa karena kegagalan berulang membuktikan doa tidak dikabulkan.",
+          "Menghadirkan kesadaran bahwa kesabaran dan kalimat tarji' mengundang shalawat (ampunan/pujian), rahmat, dan petunjuk (hidayah) Allah, lalu mengombinasikannya dengan evaluasi diri dan peningkatan keterampilan baru.",
+          "Memintanya menyalahkan panitia seleksi sebagai pihak yang tidak adil.",
+          "Menganjurkannya untuk menjauhi teman-teman yang sudah sukses agar tidak merasa minder.",
+          "Menunggunya hingga keajaiban datang tanpa perlu mengirim lamaran pekerjaan lagi."
+        ],
+        answer: 1,
+        bahas: "QS. Al-Baqarah: 157 menjanjikan tiga hal bagi orang yang sabar dan bertarji': shalawat (curahan berkah/ampunan dari Allah), rahmat (kasih sayang), dan status al-muhtadun (mendapat petunjuk jalan keluar). Resiliensi menggabungkan keyakinan spiritual ini dengan evaluasi ikhtiar."
+      },
+      {
+        no: 23,
+        type: "PG",
+        cog: "L3 (C5)",
+        topic: "QS. Al-Baqarah [2]: 155–157 (Perspektif Holistik Ujian & Sabar)",
+        narasi: `Perhatikan perbandingan respons dua individu terhadap krisis ekonomi:\n• <b>Individu A:</b> Saat usahanya merugi, ia mengucap <i>istirja'</i>, menenangkan diri, mengevaluasi pembukuan usaha, memperbanyak doa dan salat, serta mencari peluang kolaborasi baru yang halal.\n• <b>Individu B:</b> Saat usahanya merugi, ia melampiaskan amarah kepada keluarganya, meninggalkan salat karena merasa kecewa pada takdir, dan meminjam uang ke rentenir untuk berjudi daring dengan harapan cepat balik modal.`,
+        question: "Validasi yang paling tepat terhadap tindakan yang sesuai dengan konsep kebenaran petunjuk (al-muhtadūn) dalam QS. Al-Baqarah [2]: 155–157 adalah...",
+        options: [
+          "Individu B lebih realistis karena berusaha mencari jalan pintas mengembalikan modal.",
+          "Individu A valid sebagai cerminan al-muhtadūn karena memadukan kepasrahan tauhid (tarji'), ketahanan sabar, perbaikan ikhtiar, dan ketaatan beribadah.",
+          "Keduanya belum memenuhi syarat sabar karena masih memikirkan kerugian usaha.",
+          "Individu A seharusnya tidak perlu mengevaluasi pembukuan usaha jika sudah bertawakal.",
+          "Individu B hanya salah dalam berjudi, sedangkan marah kepada keluarga adalah hal yang wajar."
+        ],
+        answer: 1,
+        bahas: "Al-Muhtadūn adalah mereka yang mendapat bimbingan Allah dalam merespons musibah: hati tetap bertauhid (tarji'), menjaga ibadah, bersabar dari jalan yang haram, dan tetap rasional mengevaluasi ikhtiar seperti Individu A."
+      },
+      {
+        no: 24,
+        type: "PG",
+        cog: "L3 (C4)",
+        topic: "QS. Ali 'Imran [3]: 186 (Kepastian Ujian Harta & Diri)",
+        narasi: `<div class="arab">لَتُبْلَوُنَّ فِي أَمْوَالِكُمْ وَأَنفُسِكُمْ وَلَتَسْمَعُنَّ مِنَ الَّذِينَ أُوتُوا الْكِتَابَ مِن قَبْلِكُمْ وَمِنَ الَّذِينَ أَشْرَكُوا أَذًى كَثِيرًا ۚ وَإِن تَصْبِرُوا وَتَتَّقُوا فَإِنَّ ذَٰلِكَ مِنْ عَزْمِ الْأُمُورِ</div>
+        Kasus: Di tengah krisis ekonomi, seorang aktivis muslim juga menghadapi tekanan fisik dan serangan perundungan terhadap kehormatannya di media sosial karena menyuarakan kebenaran.`,
+        question: "Bentuk-bentuk kepastian ujian yang ditegaskan Al-Qur'an dalam QS. Ali 'Imran [3]: 186 berdasarkan kasus tersebut adalah...",
+        options: [
+          "Ujian hanya berupa kemiskinan dan tidak mencakup gangguan fisik maupun kehormatan.",
+          "Ujian pasti meliputi aspek harta benda (amwāl), diri/jiwa-raga (anfus), serta gangguan lisan/fitnah yang menyakitkan (ażan kaṡīrā) dari pihak-pihak yang tidak menyukai kebenaran.",
+          "Ujian tersebut hanya berlaku bagi para nabi dan tidak terjadi pada umat masa kini.",
+          "Gangguan di media sosial bukan termasuk ujian karena tidak terjadi secara fisik.",
+          "Orang yang menyuarakan kebenaran seharusnya bebas dari segala kritik dan tekanan."
+        ],
+        answer: 1,
+        bahas: "QS. Ali 'Imran: 186 menggunakan huruf taukid (lam dan nun taukid tsaqilah) pada 'latublawunna' dan 'latasma'unna' yang menegaskan kepastian ujian pada harta (amwāl), jiwa/diri (anfus), dan mendengar banyak ucapan menyakitkan (ażan kaṡīrā)."
+      },
+      {
+        no: 25,
+        type: "PG",
+        cog: "L3 (C5)",
+        topic: "QS. Ali 'Imran [3]: 186 (Respon Terhadap Gangguan Verbal/Provokasi)",
+        narasi: `<div class="arab">...وَلَتَسْمَعُنَّ مِنَ الَّذِينَ أُوتُوا الْكِتَابَ مِن قَبْلِكُمْ وَمِنَ الَّذِينَ أَشْرَكُوا أَذًى كَثِيرًا ۚ وَإِن تَصْبِرُوا وَتَتَّقُوا فَإِنَّ ذَٰلِكَ مِنْ عَزْمِ الْأُمُورِ</div>
+        Kasus: Beredar video ujaran kebencian dan provokasi terhadap simbol-simbol agama di media sosial yang memancing kemarahan sebagian warganet untuk melakukan aksi balasan yang anarkis dan membalas dengan makian serupa.`,
+        question: "Evaluasi respons moral terbaik berdasarkan petunjuk QS. Ali 'Imran [3]: 186 dalam menghadapi provokasi tersebut adalah...",
+        options: [
+          "Membalas ujaran kebencian dengan makian yang lebih keras agar pelaku merasa jera.",
+          "Menahan diri dari tindakan anarkis (sabar), menjaga etika dan koridor hukum/syariat (takwa), serta menyikapi provokasi secara bermartabat dan bijaksana.",
+          "Melakukan persekusi fisik terhadap siapa saja yang dianggap berbeda keyakinan.",
+          "Menyerukan pemboikotan sosial terhadap seluruh kelompok masyarakat tanpa pandang bulu.",
+          "Berdiam diri tanpa melakukan klarifikasi edukatif sama sekali."
+        ],
+        answer: 1,
+        bahas: "Petunjuk langsung QS. Ali 'Imran: 186 saat mendengar gangguan menyakitkan (ażan kaṡīrā) adalah 'wa in taṣbirū wa tattaqū'—bersabar (tidak terprovokasi melakukan kezaliman/anarki) dan bertakwa (tetap dalam batas syariat dan akhlak mulia)."
+      },
+      {
+        no: 26,
+        type: "PG",
+        cog: "L3 (C6)",
+        topic: "QS. Ali 'Imran [3]: 186 (Integrasi Sabar & Takwa sebagai 'Azmil-Umūr)",
+        narasi: `<div class="arab">...وَإِن تَصْبِرُوا وَتَتَّقُوا فَإِنَّ ذَٰلِكَ مِنْ عَزْمِ الْأُمُورِ</div>
+        Studi kasus: Banyak remaja modern mudah putus asa ketika menghadapi perundungan siber (cyberbullying) dan tekanan akademik, hingga kehilangan motivasi belajar serta menjauhi ibadah.`,
+        question: "Rumusan strategi ketahanan diri (resiliensi mental-spiritual) yang memadukan sabar dan takwa sebagai 'azmil-umūr (perkara yang utama/teguh) sesuai QS. Ali 'Imran: 186 adalah...",
+        options: [
+          "Mengisolasi diri di kamar dan berhenti berkomunikasi dengan keluarga maupun guru.",
+          "Membangun keteguhan mental dengan mengelola emosi saat dikritik (sabar), tetap disiplin beribadah dan menjauhi perbuatan dosa sebagai pelampiasan (takwa), serta mencari dukungan konseling/lingkungan positif.",
+          "Membalas perundungan siber dengan membuat akun palsu untuk menyerang balik.",
+          "Mengabaikan kewajiban belajar karena merasa dunia ini penuh ketidakadilan.",
+          "Mengubah prinsip keyakinan diri agar diterima oleh kelompok perundung."
+        ],
+        answer: 1,
+        bahas: "Integrasi sabar (ketahanan menghadapi tekanan tanpa menyerah/membalas dengan keburukan) dan takwa (menjaga ketaatan kepada Allah dalam kondisi sulit) disebut Al-Qur'an sebagai 'azmil-umūr—tekad dan prinsip hidup paling kokoh."
+      },
+      {
+        no: 27,
+        type: "PG",
+        cog: "L3 (C4)",
+        topic: "QS. Al-A'raf [7]: 56–57 (Kerusakan Bumi & Bencana Ekologis)",
+        narasi: `Perhatikan ilustrasi bencana tanah longsor di kawasan lereng perbukitan berikut:
+        <div class="visual-box">
+          <svg viewBox="0 0 500 140" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="500" height="140" fill="#f1f5f9" rx="8"/>
+            <path d="M 20 130 L 140 30 L 230 30 L 340 130 Z" fill="#92400e" opacity="0.85"/>
+            <path d="M 185 30 L 245 75 L 285 110 L 350 130 L 260 130 L 210 85 Z" fill="#78350f"/>
+            <line x1="150" y1="30" x2="150" y2="18" stroke="#78350f" stroke-width="4"/>
+            <line x1="175" y1="30" x2="175" y2="20" stroke="#78350f" stroke-width="4"/>
+            <text x="165" y="14" font-size="10" fill="#b91c1c" font-weight="bold">Hutan Gundul (Alih Fungsi)</text>
+            <rect x="330" y="102" width="45" height="28" fill="#cbd5e1" stroke="#475569"/>
+            <polygon points="325,102 352,85 380,102" fill="#dc2626"/>
+            <text x="415" y="90" font-size="11" fill="#991b1b" font-weight="bold">Longsor Menimpa</text>
+            <text x="415" y="105" font-size="11" fill="#991b1b" font-weight="bold">Permukiman</text>
+          </svg>
+        </div>`,
+        question: "Bentuk penyimpangan moral manusia yang memicu kerusakan bumi pasca-perbaikannya (ba'da iṣlāḥihā) sebagaimana tercermin pada ilustrasi tersebut adalah...",
+        options: [
+          "Menjaga kawasan hutan lindung sebagai daerah resapan air alami.",
+          "Keserakahan ekonomi melalui pembabatan hutan dan alih fungsi lahan lereng tanpa memperhatikan daya dukung lingkungan.",
+          "Pemanfaatan teknologi terasering untuk mencegah erosi tanah di perbukitan.",
+          "Pembangunan rumah warga di kawasan dataran rendah yang aman dari lereng.",
+          "Pengelolaan hasil hutan secara lestari dengan sistem tebang pilih dan reboisasi."
+        ],
+        answer: 1,
+        bahas: "Allah telah menciptakan bumi dalam keadaan baik dan seimbang (iṣlāḥ). Penyimpangan moral berupa keserakahan, pengabaian amanah khilafah, dan alih fungsi lahan lereng secara membabi buta merusak keseimbangan tersebut dan memicu longsor."
+      },
+      {
+        no: 28,
+        type: "PG",
+        cog: "L3 (C5)",
+        topic: "QS. Al-A'raf [7]: 57–58 (Pemanfaatan Air & Kelestarian Tanah)",
+        narasi: `Perhatikan ilustrasi dampak kerusakan ekologis terhadap siklus air berikut:
+        <div class="visual-box">
+          <svg viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="500" height="120" fill="#eff6ff" rx="8"/>
+            <ellipse cx="110" cy="30" rx="45" ry="18" fill="#64748b"/>
+            <text x="110" y="34" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Awan Hujan</text>
+            <line x1="90" y1="50" x2="85" y2="70" stroke="#2563eb" stroke-width="2"/>
+            <line x1="110" y1="50" x2="105" y2="70" stroke="#2563eb" stroke-width="2"/>
+            <line x1="130" y1="50" x2="125" y2="70" stroke="#2563eb" stroke-width="2"/>
+            <rect x="20" y="80" width="200" height="28" fill="#cbd5e1" stroke="#475569"/>
+            <text x="120" y="98" text-anchor="middle" font-size="10" fill="#1e293b">Betonisasi Total → Air Meluap (Banjir)</text>
+
+            <rect x="270" y="80" width="210" height="28" fill="#dcfce7" stroke="#15803d"/>
+            <text x="375" y="98" text-anchor="middle" font-size="10" fill="#166534">Tanah Subur &amp; Resapan → Tumbuh Berkah</text>
+          </svg>
+        </div>`,
+        question: "Evaluasi perilaku manusia dalam menjaga kesinambungan nikmat rahmat Allah berupa hujan dan air bersih berdasarkan QS. Al-A'raf [7]: 57–58 adalah...",
+        options: [
+          "Menutup seluruh permukaan tanah dengan aspal dan beton merupakan bentuk syukur atas nikmat hujan.",
+          "Nikmat hujan yang membawa kesuburan (baladan ṭayyiban) harus dijaga dengan memelihara daerah resapan air dan kesuburan tanah; betonisasi tanpa resapan justru mengubah rahmat hujan menjadi bencana banjir dan kekeringan.",
+          "Air hujan tidak perlu diserap ke dalam tanah karena seluruhnya harus dialirkan secepatnya ke laut.",
+          "Tanah yang gersang tidak mungkin lagi menumbuhkan tanaman meskipun mendapat hujan.",
+          "Pengelolaan sumber daya air hanya menjadi tugas dinas pengairan tanpa partisipasi warga."
+        ],
+        answer: 1,
+        bahas: "QS. Al-A'raf: 57–58 menggambarkan angin dan hujan sebagai rahmat Allah yang menghidupkan negeri mati dan menumbuhkan tanaman di tanah yang baik (al-baladuṭ-ṭayyib). Menutup resapan air dengan betonisasi tanpa biopori/ruang hijau merusak kesiapan tanah menerima rahmat hujan."
+      },
+      {
+        no: 29,
+        type: "PG",
+        cog: "L3 (C4)",
+        topic: "Larangan Kerusakan Lingkungan (QS. Al-A'raf: 56)",
+        narasi: `Sebuah kawasan hutan lindung mengalami deforestasi masif dan sungai di sekitarnya tercemar limbah beracun dari pabrik yang membuang limbah tanpa instalasi pengolahan air limbah (IPAL) demi menekan biaya produksi.`,
+        question: "Akar deviasi moral manusia yang memicu kerusakan bumi pasca-perbaikannya menurut perspektif QS. Al-A'raf [7]: 56 adalah...",
+        options: [
+          "Ketidakmampuan teknologi modern dalam mengolah limbah industri.",
+          "Hilangnya rasa takut kepada Allah (khauf) dan harapan akan rahmat-Nya (raja'), sehingga manusia bertindak rakus, mengabaikan amanah khilafah, dan melakukan fasad demi keuntungan sesaat.",
+          "Terlalu banyaknya jumlah penduduk yang tinggal di sekitar kawasan industri.",
+          "Alam memang diciptakan untuk dieksploitasi tanpa batas oleh pemilik modal.",
+          "Kurangnya hukuman sosial bagi pekerja pabrik yang tinggal di sekitar sungai."
+        ],
+        answer: 1,
+        bahas: "QS. Al-A'raf: 56 melarang berbuat kerusakan di bumi setelah Allah memperbaikinya (wa lā tufsidū fil-arḍi ba'da iṣlāḥihā), lalu memerintahkan berdoa dengan rasa takut dan harap (khaufan wa ṭama'ā). Akar kerusakan adalah hilangnya kesadaran tauhid, khauf, dan tanggung jawab moral."
+      },
+      {
+        no: 30,
+        type: "PG",
+        cog: "L3 (C6)",
+        topic: "Strategi Konservasi Ekologi (QS. Al-A'raf: 56–58)",
+        narasi: `Studi kasus: Sebuah kawasan permukiman baru dibangun di bekas lahan resapan air tanpa ruang terbuka hijau yang memadai, sehingga setiap musim hujan warga mengalami banjir dan saat kemarau sumur warga mengering.`,
+        question: "Rumusan strategi konkret-berkelanjutan berbasis eko-fikih yang sesuai dengan spirit QS. Al-A'raf [7]: 56–58 untuk mengatasi persoalan permukiman tersebut adalah...",
+        options: [
+          "Meninggikan pondasi rumah masing-masing warga tanpa memikirkan aliran air ke tetangga.",
+          "Membuat gerakan kolektif pembuatan lubang biopori dan sumur resapan di tiap rumah, penanaman pohon pelindung di ruang publik, serta menerapkan larangan membuang sampah ke saluran air sebagai bagian dari ibadah menjaga amanah bumi.",
+          "Membeli tangki air bersih komersial setiap minggu tanpa memperbaiki kondisi tanah.",
+          "Memindahkan seluruh warga ke kota lain secara permanen.",
+          "Membiarkan saluran air tersumbat agar banjir cepat surut dengan sendirinya."
+        ],
+        answer: 1,
+        bahas: "Strategi eko-fikih memadukan aksi teknis berkelanjutan (biopori, sumur resapan, penghijauan agar tanah menjadi baladan ṭayyiban) dengan kesadaran spiritual (menjaga lingkungan dari fasad adalah bentuk takwa agar dekat dengan rahmat Allah)."
+      },
+
+      // ===================== SOAL 31 - 35 (PG KOMPLEKS CHECKLIST) =====================
+      {
+        no: 31,
+        type: "PGK_CHECK",
+        cog: "L3 (C4)",
+        topic: "Akar Kerusakan Alam (QS. Ar-Rum: 41)",
+        narasi: `<div class="arab">ظَهَرَ الْفَسَادُ فِي الْبَرِّ وَالْبَحْرِ بِمَا كَسَبَتْ أَيْدِي النَّاسِ لِيُذِيقَهُم بَعْضَ الَّذِي عَمِلُوا لَعَلَّهُمْ يَرْجِعُونَ</div>
+        Krisis lingkungan global saat ini ditandai dengan polusi udara perkotaan, deforestasi di daratan, serta penumpukan mikroplastik dan pemutihan terumbu karang di lautan.`,
+        question: "Pilihlah pernyataan yang TEPAT dalam menganalisis bentuk-bentuk deviasi moral manusia yang memicu timbulnya kerusakan di darat dan laut berdasarkan QS. Ar-Rum [30]: 41! (Pilih lebih dari satu)",
+        options: [
+          "Kerusakan di darat dan laut merupakan konsekuensi langsung dari ulah tangan manusia (bimā kasabat aidin-nās), bukan semata-mata fenomena alam acak.",
+          "Perilaku konsumtif plastik sekali pakai dan pembuangan limbah industri ke sungai/laut mencerminkan pengabaian tanggung jawab ekologis.",
+          "Eksploitasi hutan dan penangkapan ikan dengan bom/pukat harimau berakar dari sifat serakah dan mementingkan keuntungan jangka pendek.",
+          "Al-Qur'an menyatakan bahwa kerusakan di laut sepenuhnya disebabkan oleh pergerakan lempeng tektonik dan tidak terkait perilaku manusia.",
+          "Mengabaikan etika lingkungan dalam aktivitas ekonomi merupakan bentuk penyimpangan dari peran manusia sebagai khalifah pemakmur bumi."
+        ],
+        answer: [0, 1, 2, 4],
+        bahas: "Pernyataan 1, 2, 3, dan 5 benar. QS. Ar-Rum: 41 secara tegas menyebut 'bimā kasabat aidin-nās' (akibat perbuatan tangan manusia) sebagai penyebab munculnya kerusakan di darat dan laut. Pernyataan 4 salah."
+      },
+      {
+        no: 32,
+        type: "PGK_CHECK",
+        cog: "L3 (C5)",
+        topic: "Tujuan & Hikmah Ujian Ekologis (QS. Ar-Rum: 41)",
+        narasi: `<div class="arab">...لِيُذِيقَهُم بَعْضَ الَّذِي عَمِلُوا لَعَلَّهُمْ يَرْجِعُونَ</div>
+        Setelah mengalami banjir bandang akibat penggundulan hutan di hulu, masyarakat setempat mulai melakukan evaluasi menyeluruh terhadap tata kelola hutan dan kebiasaan membuang sampah.`,
+        question: "Evaluasilah pernyataan berikut yang mencerminkan hikmah edukatif (liyużīqahum ba'ḍallażī 'amilū la'allahum yarji'ūn) di balik musibah lingkungan! (Pilih lebih dari satu)",
+        options: [
+          "Allah hanya menimpakan sebagian kecil (ba'ḍa) dari dampak perbuatan manusia, bukan seluruhnya, sebagai bentuk kasih sayang agar manusia masih punya kesempatan memperbaiki diri.",
+          "Tujuan utama ujian ekologis adalah agar manusia tersadar dan kembali (yarji'ūn) kepada jalan kebenaran, bertobat secara spiritual, dan memperbaiki tata kelola alam.",
+          "Musibah lingkungan menjadi peringatan keras (alarm moral) bahwa sistem ekonomi yang merusak alam pada akhirnya merugikan manusia sendiri.",
+          "Kata 'liyużīqahum' menunjukkan bahwa Allah berkehendak membinasakan seluruh umat manusia tanpa memberi peluang tobat.",
+          "Kesadaran kolektif untuk merehabilitasi hutan pasca-bencana merupakan wujud respons positif terhadap pesan 'la'allahum yarji'ūn'."
+        ],
+        answer: [0, 1, 2, 4],
+        bahas: "Pernyataan 1, 2, 3, dan 5 benar. Frasa 'ba'ḍallażī 'amilū' (sebagian akibat perbuatan mereka) dan 'la'allahum yarji'ūn' (agar mereka kembali ke jalan yang benar) menunjukkan dimensi edukatif dan rahmat Allah di balik peringatan ekologis. Pernyataan 4 salah."
+      },
+      {
+        no: 33,
+        type: "PGK_CHECK",
+        cog: "L3 (C6)",
+        topic: "Studi Sejarah & Formulasi Eko-Fikih (QS. Ar-Rum: 42)",
+        narasi: `<div class="arab">قُلْ سِيرُوا فِي الْأَرْضِ فَانظُرُوا كَيْفَ كَانَ عَاقِبَةُ الَّذِينَ مِن قَبْلُ ۚ كَانَ أَكْثَرُهُم مُّشْرِكِينَ</div>
+        Sejarah peradaban masa lalu mencatat keruntuhan beberapa kota kuno akibat kesombongan, kesyirikan, dan kegagalan menjaga keseimbangan ekologi serta irigasi (seperti runtuhnya peradaban Saba' setelah jebolnya bendungan Ma'rib).`,
+        question: "Pilihlah langkah-langkah konkret pencegahan perusakan alam yang tepat dirumuskan berdasar iktibar sejarah bangsa terdahulu dalam QS. Ar-Rum [30]: 42! (Pilih lebih dari satu)",
+        options: [
+          "Mengambil pelajaran (iktibar) dari jejak sejarah peradaban yang hancur akibat kesombongan dan pengabaian daya dukung lingkungan.",
+          "Memperkuat akidah tauhid agar manusia tidak menuhankan materi dan kekuasaan yang mendorong eksploitasi alam tanpa batas.",
+          "Menyusun regulasi tata ruang dan perlindungan kawasan lindung berbasis riset sejarah bencana di suatu wilayah.",
+          "Menghindari mempelajari sejarah peradaban terdahulu karena dianggap tidak relevan dengan teknologi modern.",
+          "Mengembangkan pendidikan lingkungan hidup di madrasah yang memadukan kajian sejarah, sains ekologi, dan nilai Al-Qur'an."
+        ],
+        answer: [0, 1, 2, 4],
+        bahas: "Pernyataan 1, 2, 3, dan 5 benar. Perintah 'sīrū fil-arḍi fanẓurū' mengajak manusia melakukan riset lapangan dan kajian sejarah untuk mengambil pelajaran moral-ekologis agar tidak mengulangi kehancuran umat terdahulu. Pernyataan 4 salah."
+      },
+      {
+        no: 34,
+        type: "PGK_CHECK",
+        cog: "L3 (C4)",
+        topic: "Tujuan Penciptaan Alam & Larangan Batil (QS. Sad: 27)",
+        narasi: `<div class="arab">وَمَا خَلَقْنَا السَّمَاءَ وَالْأَرْضَ وَمَا بَيْنَهُمَا بَاطِلًا ۚ ذَٰلِكَ ظَنُّ الَّذِينَ كَفَرُوا ۚ فَوَيْلٌ لِّلَّذِينَ كَفَرُوا مِنَ النَّارِ</div>
+        Kasus: Maraknya penambangan liar tanpa izin dan tanpa AMDAL (Analisis Mengenai Dampak Lingkungan) yang meninggalkan lubang tambang berbahaya, didasari oleh pandangan materialistis bahwa alam hanyalah benda mati tanpa tujuan yang boleh dikeruk sesuka hati.`,
+        question: "Analisislah pernyataan-pernyataan yang BENAR mengenai kekeliruan pandangan materialistis-subjektif tersebut berdasarkan QS. Sad [38]: 27! (Pilih lebih dari satu)",
+        options: [
+          "Menganggap langit, bumi, dan isinya diciptakan secara sia-sia tanpa tujuan moral (bāṭilan) adalah prasangka keliru orang-orang yang ingkar.",
+          "Setiap unsur ekosistem diciptakan Allah dengan tujuan, hikmah, dan keseimbangan yang saling terhubung sehingga tidak boleh dirusak secara semena-mena.",
+          "Penambangan tanpa AMDAL dan reklamasi bertentangan dengan prinsip penciptaan alam yang penuh tujuan (haqq) dan merusak hak hidup generasi mendatang.",
+          "Pandangan bahwa alam boleh dieksploitasi tanpa batas selama menghasilkan keuntungan finansial sejalan dengan ajaran QS. Sad: 27.",
+          "Kesadaran akan tujuan penciptaan alam menuntut adanya etika pemanfaatan sumber daya alam yang bertanggung jawab dan berkelanjutan."
+        ],
+        answer: [0, 1, 2, 4],
+        bahas: "Pernyataan 1, 2, 3, dan 5 benar. QS. Sad: 27 menolak tegas pandangan bahwa alam diciptakan secara sia-sia/tanpa tujuan (bāṭilan). Penambangan liar tanpa AMDAL mencerminkan cara pandang materialistis yang dikecam ayat ini. Pernyataan 4 salah."
+      },
+      {
+        no: 35,
+        type: "PGK_CHECK",
+        cog: "L3 (C6)",
+        topic: "Diferensiasi Karakter Muttaqin dan Mufsidin (QS. Sad: 28)",
+        narasi: `<div class="arab">أَمْ نَجْعَلُ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ كَالْمُفْسِدِينَ فِي الْأَرْضِ أَمْ نَجْعَلُ الْمُتَّقِينَ كَالْفُجَّارِ</div>
+        Kasus: Di sebuah kawasan permukiman, terjadi krisis sampah dan pencemaran selokan akibat kebiasaan sebagian warga membuang sampah sembarangan, sementara sekelompok pemuda berinisiatif membangun bank sampah dan edukasi pemilahan limbah.`,
+        question: "Pilihlah rumusan langkah strategis pelestarian alam yang mencerminkan integritas iman dan ketakwaan ekologis (karakter Muttaqin, bukan Mufsidin) sesuai QS. Sad [38]: 28! (Pilih lebih dari satu)",
+        options: [
+          "Memposisikan kegiatan pelestarian lingkungan (seperti bank sampah dan pemilahan limbah) sebagai bagian dari amal saleh yang membedakan orang beriman dari para perusak (mufsidin).",
+          "Membentuk komunitas pemuda peduli lingkungan yang mengampanyekan pengurangan sampah plastik dan daur ulang secara konsisten.",
+          "Menyediakan fasilitas pemilahan sampah organik dan anorganik disertai sanksi sosial-edukatif bagi pelaku pembuang sampah sembarangan.",
+          "Membiarkan pencemaran selokan karena menganggap orang yang menjaga lingkungan dan yang merusaknya memiliki kedudukan yang sama di sisi Allah.",
+          "Mengintegrasikan nilai ketakwaan ekologis dalam kegiatan keagamaan warga (seperti kerja bakti bersih masjid dan lingkungan setiap pekan)."
+        ],
+        answer: [0, 1, 2, 4],
+        bahas: "Pernyataan 1, 2, 3, dan 5 benar. QS. Sad: 28 menegaskan bahwa Allah tidak akan menyamakan orang beriman dan beramal saleh (muttaqin) dengan para perusak di muka bumi (mufsidin/fujjar). Maka menjaga kebersihan dan kelestarian alam adalah bukti nyata amal saleh. Pernyataan 4 salah."
+      },
+
+      // ===================== SOAL 36 - 40 (BENAR / SALAH) =====================
+      {
+        no: 36,
+        type: "PGK_BS",
+        cog: "L3 (C5)",
+        topic: "QS. Al-Furqan [25]: 45–47 (Fenomena Bayangan, Malam, & Siang)",
+        narasi: `Stimulus QS. Al-Furqan [25]: 45–47: Allah SWT menjelaskan tanda kekuasaan-Nya berupa pergerakan bayangan yang dipanjangkan dan dipendekkan dengan matahari sebagai penunjuknya, serta dijadikannya malam sebagai pakaian (istirahat), tidur sebagai ketenangan, dan siang sebagai waktu untuk bangkit berusaha.`,
+        question: "Tentukan status kebenaran (Benar/Salah) pernyataan berikut terkait keterkaitan hukum fisika-astronomi (sunnatullah) dengan ketetapan tauhid dan etika efisiensi energi!",
+        statements: [
+          "Pergerakan bayangan akibat rotasi bumi dan posisi matahari merupakan hukum fisika-astronomi (sunnatullah) yang berjalan teratur atas ketetapan Allah SWT.",
+          "Dijadikannya malam sebagai waktu istirahat (libāsā) dan siang untuk beraktivitas (nusyūrā) mengajarkan etika efisiensi energi: bekerja optimal di siang hari dengan cahaya alami dan beristirahat teratur di malam hari.",
+          "Menyalakan lampu dan perangkat elektronik secara berlebihan tanpa keperluan pada siang hari yang terang maupun saat tidur malam bertentangan dengan prinsip efisiensi energi dalam sunnatullah ayat 45–47.",
+          "Fenomena pergantian siang dan malam membuktikan bahwa alam semesta bergerak secara kebetulan tanpa ada Sang Pengatur yang Maha Kuasa.",
+          "Memanfaatkan energi surya (panel surya) untuk kebutuhan listrik merupakan bentuk ikhtiar ilmiah yang selaras dengan tadabbur ayat tentang matahari sebagai penunjuk dan sumber energi."
+        ],
+        answer: ["B", "B", "B", "S", "B"],
+        bahas: "1) BENAR: Keteraturan bayangan dan rotasi adalah bukti sunnatullah.\n2) BENAR: Ritme biologis siang-malam mendukung produktivitas dan penghematan energi.\n3) BENAR: Pemborosan listrik bertentangan dengan etika efisiensi energi.\n4) SALAH: Keteraturan astronomi membuktikan adanya Sang Pencipta (tauhid), bukan kebetulan.\n5) BENAR: Pemanfaatan energi terbarukan sejalan dengan tadabbur ayat."
+      },
+      {
+        no: 37,
+        type: "PGK_BS",
+        cog: "L3 (C5)",
+        topic: "QS. Al-Furqan [25]: 48–49 (Fungsi Air sebagai Purifikasi & Sumber Kehidupan)",
+        narasi: `Stimulus QS. Al-Furqan [25]: 48–49: Allah SWT mengirimkan angin sebagai pembawa kabar gembira sebelum kedatangan rahmat-Nya, dan menurunkan dari langit air yang sangat bersih (mā'an ṭahūrā) untuk menghidupkan negeri yang mati (tandus) serta memberi minum makhluk ciptaan-Nya berupa ternak dan manusia yang banyak.`,
+        question: "Evaluasilah status kebenaran (Benar/Salah) pernyataan berikut mengenai pengelolaan sumber daya air dan dampaknya terhadap resiliensi daerah resapan!",
+        statements: [
+          "Istilah 'mā'an ṭahūrā' menunjukkan fungsi air hujan sebagai sumber purifikasi (pensucian alami) dan penyangga utama kehidupan manusia, hewan, serta tumbuhan.",
+          "Membuang limbah rumah tangga, oli bekas, dan sampah ke sungai atau daerah resapan air merupakan bentuk perusakan terhadap nikmat air bersih (mā'an ṭahūrā).",
+          "Menjaga daerah tangkapan air (catchment area) di hulu dan membuat sumur resapan di perkotaan meningkatkan resiliensi air tanah saat musim kemarau.",
+          "Karena air hujan turun langsung dari langit dalam keadaan bersih, manusia tidak perlu lagi menjaga kebersihan sungai dan danau di bumi.",
+          "Menghidupkan lahan tandus melalui penghijauan dan manajemen irigasi yang adil sejalan dengan spirit ayat 49 ('linuḥyiya bihī baldatan maitan')."
+        ],
+        answer: ["B", "B", "B", "S", "B"],
+        bahas: "1) BENAR: Mā'an ṭahūrā bermakna air yang suci lagi menyucikan dan menopang kehidupan.\n2) BENAR: Pencemaran air merusak fungsi purifikasi dan kehidupan.\n3) BENAR: Pelestarian daerah resapan menjaga cadangan air tanah.\n4) SALAH: Air hujan akan segera tercemar jika daerah resapan dan sungainya dirusak manusia.\n5) BENAR: Penghijauan dan irigasi selaras dengan misi menghidupkan negeri yang tandus."
+      },
+      {
+        no: 38,
+        type: "PGK_BS",
+        cog: "L3 (C6)",
+        topic: "QS. Al-Furqan [25]: 50 (Pengulangan Tanda Alam & Syukur Ekologis)",
+        narasi: `Stimulus QS. Al-Furqan [25]: 50: "Dan sesungguhnya Kami telah mempergilirkan (taṣrīf) hujan itu di antara mereka supaya mereka mengambil pelajaran; namun kebanyakan manusia tidak mau (bersyukur), kecuali mengingkari (nikmat)."`,
+        question: "Tentukan kebenaran (Benar/Salah) pernyataan berikut terkait strategi ketahanan ekologis-metakognitif di lingkungan sekolah dan permukiman berdasarkan ayat 50!",
+        statements: [
+          "Konsep taṣrīf (pergantian siklus hujan dan musim) menuntut manusia merencanakan sistem panen air hujan (rainwater harvesting) saat musim hujan sebagai cadangan menghadapi musim kemarau.",
+          "Bentuk syukur ekologis di sekolah dapat diwujudkan melalui program hemat air, perawatan taman sekolah, dan pengurangan jejak sampah.",
+          "Sikap kufur nikmat terhadap siklus alam tampak ketika masyarakat membiarkan air hujan terbuang percuma menyebabkan banjir, lalu mengeluh kekurangan air saat kemarau tanpa melakukan mitigasi.",
+          "Mengambil pelajaran (liyażżakkarū) dari pergantian musim berarti cukup berdoa meminta hujan tanpa perlu membersihkan saluran drainase dan menanam pohon.",
+          "Kesadaran metakognitif pelajar dalam memantau kebiasaan konsumsi air dan listrik pribadinya setiap hari merupakan strategi efektif membangun ketahanan ekologis."
+        ],
+        answer: ["B", "B", "B", "S", "B"],
+        bahas: "1) BENAR: Memahami siklus alam mendorong adaptasi seperti panen air hujan.\n2) BENAR: Syukur ekologis diwujudkan dengan tindakan nyata merawat lingkungan.\n3) BENAR: Tidak mengambil pelajaran dari pergantian musim berujung pada bencana berulang.\n4) SALAH: Mengambil pelajaran menuntut ikhtiar nyata (membersihkan drainase, menanam pohon) selain berdoa.\n5) BENAR: Refleksi diri (metakognisi) atas konsumsi sumber daya membentuk kebiasaan lestari."
+      },
+      {
+        no: 39,
+        type: "PGK_BS",
+        cog: "L3 (C4)",
+        topic: "QS. Al-Baqarah [2]: 204–205 (Hipokritas Moral & Perusakan Alam)",
+        narasi: `Stimulus QS. Al-Baqarah [2]: 204–205: Menggambarkan karakter orang munafik yang ucapannya sangat manis dan memukau tentang kehidupan dunia serta berani bersumpah atas nama Allah, namun ketika berpaling/berkuasa ia justru berusaha berbuat kerusakan di muka bumi serta membinasakan tanaman dan keturunan/ternak (li-yufsida fīhā wa yuhlika al-ḥarṡa wa an-nasl).`,
+        question: "Tentukan kebenaran (Benar/Salah) pernyataan berikut dalam menganalisis penyimpangan etika lingkungan (greenwashing & eksploitasi masif)!",
+        statements: [
+          "Praktik greenwashing (kampanye citra 'ramah lingkungan' yang manis di permukaan padahal di baliknya tetap merusak hutan dan mencemari sungai) merupakan bentuk hipokritas moral yang relevan dengan gambaran ayat 204–205.",
+          "Frasa 'yuhlika al-ḥarṡa wa an-nasl' menunjukkan bahwa perusakan lingkungan tidak hanya menghancurkan lahan pertanian/vegetasi (al-ḥarṡa), tetapi juga mengancam kelangsungan makhluk hidup dan generasi penerus (an-nasl).",
+          "Allah SWT sangat mencintai tindakan eksploitasi sumber daya alam secara masif asalkan pelakunya pandai beretorika tentang pembangunan.",
+          "Menilai kebijakan atau produk ramah lingkungan harus didasarkan pada bukti dampak ekologis yang nyata, bukan sekadar janji manis atau iklan pencitraan.",
+          "Pelestarian lahan pertanian produktif dan keanekaragaman hayati merupakan bagian dari menjaga maqashid syariah agar terhindar dari kerusakan yang dibenci Allah."
+        ],
+        answer: ["B", "B", "S", "B", "B"],
+        bahas: "1) BENAR: Retorika manis yang menutupi praktik perusakan adalah ciri kemunafikan ekologis (greenwashing).\n2) BENAR: Al-ḥarṡa (tanaman/pertanian) dan an-nasl (keturunan/hewan ternak) menggambarkan kehancuran rantai kehidupan.\n3) SALAH: Akhir ayat 205 menegaskan 'Wallāhu lā yuḥibbul-fasād' (Allah tidak menyukai kerusakan).\n4) BENAR: Umat Islam harus kritis membedakan pencitraan dan aksi nyata.\n5) BENAR: Menjaga lingkungan menjaga kelangsungan hidup manusia dan alam."
+      },
+      {
+        no: 40,
+        type: "PGK_BS",
+        cog: "L3 (C6)",
+        topic: "QS. Al-Baqarah [2]: 206 (Kesombongan / 'Izzatu bil-Iṡmi & Tanggung Jawab Moral)",
+        narasi: `Stimulus QS. Al-Baqarah [2]: 206: "Dan apabila dikatakan kepadanya: 'Bertakwalah kepada Allah', bangkitlah kesombongannya yang menyebabkannya berbuat dosa ('izzatu bil-iṡmi). Maka cukuplah (balasannya) neraka Jahanam..."`,
+        question: "Evaluasilah status kebenaran (Benar/Salah) pernyataan berikut terkait sikap solutif-metakognitif dalam menanggulangi krisis ekologis di lingkungan sekolah/masyarakat!",
+        statements: [
+          "Sikap defensif, marah, dan menolak kritik saat diingatkan untuk tidak membuang sampah sembarangan atau merusak lingkungan merupakan cerminan sifat sombong dalam dosa ('izzatu bil-iṡmi).",
+          "Seorang pelajar yang memiliki kesadaran metakognitif akan menerima nasihat perbaikan lingkungan dengan kerendahan hati (tawadhu) dan segera mengoreksi perilakunya.",
+          "Dalam menanggulangi krisis ekologis di sekolah, nasihat moral ('ittaqullāh') sebaiknya disampaikan dengan cara yang bijaksana, disertai keteladanan nyata dan sistem evaluasi bersama.",
+          "Apabila seseorang memiliki jabatan atau status sosial tinggi di masyarakat, ia berhak mengabaikan peringatan moral terkait pencemaran lingkungan demi menjaga wibawanya.",
+          "Menumbuhkan budaya saling mengingatkan dalam kebaikan (tawashau bil-haq) dan keterbukaan menerima koreksi merupakan kunci mengatasi kebuntuan krisis ekologis."
+        ],
+        answer: ["B", "B", "B", "S", "B"],
+        bahas: "1) BENAR: Menolak peringatan takwa karena gengsi/ego adalah bentuk 'izzatu bil-iṡmi.\n2) BENAR: Sikap metakognitif menuntut kerendahan hati untuk mengevaluasi dan memperbaiki diri.\n3) BENAR: Pendekatan hikmah, keteladanan, dan sistem evaluasi membuat gerakan ekologi efektif.\n4) SALAH: Tidak ada kekebalan moral bagi siapa pun; kesombongan jabatan justru memperparah dosa ekologis.\n5) BENAR: Budaya saling mengingatkan dengan adab membangun tanggung jawab kolektif."
+      }
+    ];
+
+    // State Aplikasi
+    let currentIndex = 0;
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    let bahasVisible = new Array(QUESTIONS.length).fill(false);
+    let autoBahasMode = false;
+    let isEvaluated = false;
+
+    // Inisialisasi jawaban default untuk PGK B/S dan Checklist
+    QUESTIONS.forEach((q, idx) => {
+      if (q.type === "PGK_BS") {
+        userAnswers[idx] = new Array(q.statements.length).fill(null);
+      } else if (q.type === "PGK_CHECK") {
+        userAnswers[idx] = [];
+      }
+    });
+
+    function isQuestionAnswered(idx) {
+      const q = QUESTIONS[idx];
+      const ans = userAnswers[idx];
+      if (q.type === "PG") return ans !== null;
+      if (q.type === "PGK_BS") return Array.isArray(ans) && ans.every(v => v !== null);
+      if (q.type === "PGK_CHECK") return Array.isArray(ans) && ans.length > 0;
+      return false;
+    }
+
+    function isQuestionCorrect(idx) {
+      const q = QUESTIONS[idx];
+      const ans = userAnswers[idx];
+      if (q.type === "PG") return ans === q.answer;
+      if (q.type === "PGK_BS") {
+        return Array.isArray(ans) && q.answer.every((val, i) => ans[i] === val);
+      }
+      if (q.type === "PGK_CHECK") {
+        if (!Array.isArray(ans) || ans.length !== q.answer.length) return false;
+        const sortedA = [...ans].sort((a, b) => a - b);
+        const sortedB = [...q.answer].sort((a, b) => a - b);
+        return sortedA.every((val, i) => val === sortedB[i]);
+      }
+      return false;
+    }
+
+    function renderNav() {
+      const grid = document.getElementById("navGrid");
+      grid.innerHTML = "";
+      let answeredTotal = 0;
+
+      QUESTIONS.forEach((q, idx) => {
+        const answered = isQuestionAnswered(idx);
+        if (answered) answeredTotal++;
+
+        const btn = document.createElement("button");
+        btn.className = "nav-btn";
+        btn.textContent = q.no;
+
+        if (idx === currentIndex) btn.classList.add("current");
+        if (isEvaluated) {
+          btn.classList.add(isQuestionCorrect(idx) ? "eval-correct" : "eval-wrong");
+        } else if (answered) {
+          btn.classList.add("answered");
+        }
+
+        btn.onclick = () => goTo(idx);
+        grid.appendChild(btn);
+      });
+
+      document.getElementById("answeredCount").textContent = `Terjawab: ${answeredTotal} / ${QUESTIONS.length}`;
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      const total = QUESTIONS.length;
+
+      // Progress
+      document.getElementById("progressLabel").textContent = `Soal ${q.no} dari ${total}`;
+      const pct = ((currentIndex + 1) / total) * 100;
+      document.getElementById("progressPercent").textContent = `${pct.toFixed(1)}%`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+
+      // Meta tags
+      const typeLabel =
+        q.type === "PG" ? "Pilihan Ganda" :
+        q.type === "PGK_BS" ? "Benar / Salah" :
+        "PG Kompleks (Checklist)";
+
+      document.getElementById("qMeta").innerHTML = `
+        <span class="tag tag-num">No. ${q.no}</span>
+        <span class="tag tag-type">${typeLabel}</span>
+        <span class="tag tag-cog">${q.cog}</span>
+        <span class="tag tag-topic">${q.topic}</span>
+      `;
+
+      // Narasi mendukung HTML (teks Arab & ilustrasi SVG)
+      document.getElementById("qNarasi").innerHTML = q.narasi.replace(/\n/g, "<br>");
+      document.getElementById("qText").textContent = q.question;
+
+      const inputArea = document.getElementById("qInputArea");
+      inputArea.innerHTML = "";
+
+      const showCorrection = isEvaluated || bahasVisible[currentIndex];
+
+      if (q.type === "PG") {
+        const list = document.createElement("div");
+        list.className = "options-list";
+        const letters = ["A", "B", "C", "D", "E"];
+
+        q.options.forEach((opt, i) => {
+          const item = document.createElement("div");
+          item.className = "option-item";
+          const selected = userAnswers[currentIndex] === i;
+          if (selected) item.classList.add("selected");
+
+          if (showCorrection) {
+            if (i === q.answer) item.classList.add("correct");
+            else if (selected && i !== q.answer) item.classList.add("wrong");
+          }
+
+          item.innerHTML = `
+            <span class="option-letter">${letters[i]}</span>
+            <span>${opt}</span>
+          `;
+          item.onclick = () => selectPG(i);
+          list.appendChild(item);
+        });
+        inputArea.appendChild(list);
+      } else if (q.type === "PGK_BS") {
+        const table = document.createElement("table");
+        table.className = "bs-table";
+        table.innerHTML = `
+          <thead>
+            <tr>
+              <th>Pernyataan</th>
+              <th class="center">Benar</th>
+              <th class="center">Salah</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        `;
+        const tbody = table.querySelector("tbody");
+
+        q.statements.forEach((stmt, i) => {
+          const tr = document.createElement("tr");
+          const curVal = userAnswers[currentIndex][i];
+
+          if (showCorrection && curVal !== null) {
+            tr.className = curVal === q.answer[i] ? "row-correct" : "row-wrong";
+          }
+
+          tr.innerHTML = `
+            <td><strong>${i + 1}.</strong> ${stmt}</td>
+            <td class="center">
+              <button class="bs-btn ${curVal === 'B' ? 'active-b' : ''}" onclick="selectBS(${i}, 'B')">B</button>
+            </td>
+            <td class="center">
+              <button class="bs-btn ${curVal === 'S' ? 'active-s' : ''}" onclick="selectBS(${i}, 'S')">S</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+        inputArea.appendChild(table);
+      } else if (q.type === "PGK_CHECK") {
+        const list = document.createElement("div");
+        list.className = "options-list";
+
+        q.options.forEach((opt, i) => {
+          const item = document.createElement("div");
+          item.className = "check-item";
+          const selected = userAnswers[currentIndex].includes(i);
+          if (selected) item.classList.add("selected");
+
+          if (showCorrection) {
+            if (q.answer.includes(i)) item.classList.add("correct");
+            else if (selected && !q.answer.includes(i)) item.classList.add("wrong");
+          }
+
+          item.innerHTML = `
+            <span class="check-box">${selected ? "✓" : ""}</span>
+            <span>${opt}</span>
+          `;
+          item.onclick = () => toggleCheck(i);
+          list.appendChild(item);
+        });
+        inputArea.appendChild(list);
+      }
+
+      // Pembahasan box
+      const bahasBox = document.getElementById("bahasBox");
+      const shouldShowBahas = bahasVisible[currentIndex] || autoBahasMode;
+      if (shouldShowBahas) {
+        bahasBox.classList.add("show");
+        document.getElementById("bahasKey").textContent = formatAnswerKey(q);
+        document.getElementById("bahasText").textContent = q.bahas;
+      } else {
+        bahasBox.classList.remove("show");
+      }
+
+      // Tombol prev/next
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      document.getElementById("nextBtn").disabled = currentIndex === total - 1;
+      document.getElementById("bahasBtn").textContent = shouldShowBahas ? "🙈 Sembunyikan Bahas" : "💡 Bahas Soal Ini";
+
+      renderNav();
+    }
+
+    function formatAnswerKey(q) {
+      const letters = ["A", "B", "C", "D", "E"];
+      if (q.type === "PG") {
+        return `Kunci Jawaban: ${letters[q.answer]}`;
+      }
+      if (q.type === "PGK_BS") {
+        return `Kunci Jawaban: ${q.answer.map((v, i) => `${i + 1}.${v === 'B' ? 'Benar' : 'Salah'}`).join(" | ")}`;
+      }
+      if (q.type === "PGK_CHECK") {
+        return `Kunci Jawaban: Pernyataan nomor ${q.answer.map(i => i + 1).join(", ")}`;
+      }
+    }
+
+    function selectPG(optionIdx) {
+      userAnswers[currentIndex] = optionIdx;
+      if (autoBahasMode) bahasVisible[currentIndex] = true;
+      renderQuestion();
+    }
+
+    function selectBS(stmtIdx, val) {
+      userAnswers[currentIndex][stmtIdx] = val;
+      if (autoBahasMode && isQuestionAnswered(currentIndex)) bahasVisible[currentIndex] = true;
+      renderQuestion();
+    }
+
+    function toggleCheck(optIdx) {
+      const arr = userAnswers[currentIndex];
+      const pos = arr.indexOf(optIdx);
+      if (pos === -1) arr.push(optIdx);
+      else arr.splice(pos, 1);
+      if (autoBahasMode) bahasVisible[currentIndex] = true;
+      renderQuestion();
+    }
+
+    function toggleBahas() {
+      bahasVisible[currentIndex] = !bahasVisible[currentIndex];
+      renderQuestion();
+    }
+
+    function toggleModeBahas() {
+      autoBahasMode = !autoBahasMode;
+      const btn = document.getElementById("toggleAutoBahas");
+      btn.textContent = `Mode Bahas Langsung: ${autoBahasMode ? "ON" : "OFF"}`;
+      if (autoBahasMode) {
+        bahasVisible[currentIndex] = true;
+      }
+      renderQuestion();
+    }
+
+    function goTo(idx) {
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      currentIndex = idx;
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function finishQuiz() {
+      isEvaluated = true;
+      let correctCount = 0;
+      QUESTIONS.forEach((_, idx) => {
+        if (isQuestionCorrect(idx)) correctCount++;
+        bahasVisible[idx] = true;
+      });
+
+      const score = Math.round((correctCount / QUESTIONS.length) * 100);
+      document.getElementById("finalScoreText").textContent = `${score} / 100`;
+      document.getElementById("finalDetailText").textContent = `Benar: ${correctCount} dari ${QUESTIONS.length} soal`;
+      document.getElementById("summaryBanner").classList.add("show");
+
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showAllBahasMode() {
+      bahasVisible = bahasVisible.map(() => true);
+      renderQuestion();
+    }
+
+    function resetQuiz() {
+      isEvaluated = false;
+      currentIndex = 0;
+      bahasVisible.fill(false);
+      QUESTIONS.forEach((q, idx) => {
+        if (q.type === "PG") userAnswers[idx] = null;
+        else if (q.type === "PGK_BS") userAnswers[idx] = new Array(q.statements.length).fill(null);
+        else userAnswers[idx] = [];
+      });
+      document.getElementById("summaryBanner").classList.remove("show");
+      renderQuestion();
+    }
+
+    // Render awal
+    renderQuestion();
+  </script>
+</body>
+</html>
